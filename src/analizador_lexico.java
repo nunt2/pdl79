@@ -11,8 +11,10 @@ public class analizador_lexico {
     static final int MAX_CADENA = 64;
     private final PrintWriter ficheroTokens;
     ArrayList<String> palabras_reservadas = new ArrayList<String>();
-    ArrayList<Pair<String, String>> tokens = new ArrayList<Pair<String, String>>();
 
+    public analizador_lexico(PrintWriter ficheroTokens){
+        this. ficheroTokens = ficheroTokens;
+    }
     private void genToken(String codigo, String atributo) {
         ficheroTokens.println("<" + codigo + ", " + (atributo == null ? "" : atributo) + ">");
     }
