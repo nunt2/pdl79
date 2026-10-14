@@ -1,9 +1,9 @@
+
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
 import java.io.PrintWriter;
 import java.util.ArrayList;
-import es.upm.aedlib.Pair;
 
 public class analizador_lexico {
 
@@ -12,12 +12,14 @@ public class analizador_lexico {
     private final PrintWriter ficheroTokens;
     ArrayList<String> palabras_reservadas = new ArrayList<String>();
 
-    public analizador_lexico(PrintWriter ficheroTokens){
-        this. ficheroTokens = ficheroTokens;
+    public analizador_lexico(PrintWriter ficheroTokens) {
+        this.ficheroTokens = ficheroTokens;
     }
+
     private void genToken(String codigo, String atributo) {
         ficheroTokens.println("<" + codigo + ", " + (atributo == null ? "" : atributo) + ">");
     }
+
     public static void crear_token(BufferedReader buffer) {
         //Lee un caracter como un int, -1 si es error
         try {
@@ -25,7 +27,7 @@ public class analizador_lexico {
             char caracter;
             if (lectura >= 0) {
                 caracter = (char) lectura;
-            
+
             }
         } catch (Exception e) {
             System.out.println("Error al leer el archivo");
