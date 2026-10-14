@@ -1,32 +1,34 @@
+
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
 
-public class analizador_lexico{
-  static final int    MAX_ENTERO = 32767;
-  static final int    MAX_CADENA = 64;
+public class analizador_lexico {
 
-  public static void crear_token(BufferedReader buffer){
-    //Lee un caracter como un int, -1 si es error
-    try{
-      int lectura = buffer.read();
-  char caracter; 
-  if (lectura >= 0)
-    caracter = (char) lectura;
+    static final int MAX_ENTERO = 32767;
+    static final int MAX_CADENA = 64;
+
+    public static void crear_token(BufferedReader buffer) {
+        //Lee un caracter como un int, -1 si es error
+        try {
+            int lectura = buffer.read();
+            char caracter;
+            if (lectura >= 0) {
+                caracter = (char) lectura;
+            }
+        } catch (Exception e) {
+            System.out.println("Error al leer el archivo");
+        }
     }
-    catch (Exception e){
-      System.out.println("Error al leer el archivo");
+
+    public static void main(String[] args) {
+        //archivo tiene que ser o la ruta del archivo a leer o el nombre
+        File archivo = new File("fuente.txt");
+        try {
+            FileReader fuente = new FileReader(archivo);
+            BufferedReader buffer = new BufferedReader(fuente);
+        } catch (Exception e) {
+            System.out.println("Error al abrir el archivo");
+        }
     }
-  }
-  public static void main(String[] args){
-  //archivo tiene que ser o la ruta del archivo a leer o el nombre
-  File archivo = new File("fuente.txt");
-  try{
-    FileReader fuente = new FileReader(archivo);
-    BufferedReader buffer = new BufferedReader(fuente);
-  }
-  catch (Exception e){
-    System.out.println("Error al abrir el archivo");
-  }
-}
 }
