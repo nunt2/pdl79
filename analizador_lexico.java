@@ -2,11 +2,13 @@
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
+import java.util.ArrayList;
 
 public class analizador_lexico {
 
     static final int MAX_ENTERO = 32767;
     static final int MAX_CADENA = 64;
+    ArrayList<String> palabras_reservadas = new ArrayList<String>();
 
     public static void crear_token(BufferedReader buffer) {
         //Lee un caracter como un int, -1 si es error
