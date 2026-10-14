@@ -21,6 +21,7 @@ public class analizador_lexico {
             char caracter;
             if (lectura >= 0) {
                 caracter = (char) lectura;
+            
             }
         } catch (Exception e) {
             System.out.println("Error al leer el archivo");
