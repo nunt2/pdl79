@@ -1,6 +1,7 @@
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import es.upm.aedlib.Pair;
 
@@ -8,10 +9,13 @@ public class analizador_lexico {
 
     static final int MAX_ENTERO = 32767;
     static final int MAX_CADENA = 64;
+    private final PrintWriter ficheroTokens;
     ArrayList<String> palabras_reservadas = new ArrayList<String>();
     ArrayList<Pair<String, String>> tokens = new ArrayList<Pair<String, String>>();
 
-
+    private void genToken(String codigo, String atributo) {
+        ficheroTokens.println("<" + codigo + ", " + (atributo == null ? "" : atributo) + ">");
+    }
     public static void crear_token(BufferedReader buffer) {
         //Lee un caracter como un int, -1 si es error
         try {
