@@ -11,7 +11,4 @@ public class analizador_lexico{
   char caracter;
   if(lectura >= 0)
     caracter = char() lectura;
-
-  
-  
 }
