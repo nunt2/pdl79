@@ -34,7 +34,7 @@ public class analizador_lexico {
 
     }
 
-    private Token genToken(String codigo, String atributo) {
+    private Token genToken(Token token , String atributo) {
         ficheroTokens.println("<" + codigo + ", " + (atributo == null ? "" : atributo) + ">");
         return new Token(codigo, atributo);
     }
