@@ -45,8 +45,22 @@ public class analizador_lexico {
             int lectura = buffer.read();
             char caracter;
             while (lectura >= 0) {
+                String codigo = "";
                 caracter = (char) lectura;
                 switch (caracter) {
+                    case '*':
+                        codigo = codigo + caracter;
+                        lectura = buffer.read();
+                        caracter = (char) lectura;
+                        if (caracter == '=') {
+                            codigo = codigo + caracter;
+                            lista_tokens.add(new Token(codigo, "-"));
+                        } else {
+                            //hay que poner que es error, pero no sé como ponerlo exactamente
+                        }
+                        break;
+
+                    case '|':
 
                 }
             }
