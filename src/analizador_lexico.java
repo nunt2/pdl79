@@ -47,6 +47,27 @@ public class analizador_lexico {
                 String codigo = "";
                 caracter = (char) lectura;
                 switch (caracter) {
+                    case '/':
+                        lectura = buffer.read();
+                        caracter = (char) lectura;
+                        if (caracter == '*') {
+                            lectura = buffer.read();
+                            caracter = (char) lectura;
+                            while (caracter != '*') {
+                                lectura = buffer.read();
+                                caracter = (char) lectura;
+                            }
+                            lectura = buffer.read();
+                            caracter = (char) lectura;
+                            if (caracter != '/') {
+                                //es error, porque no han cerrado bien el comentario
+                            }
+                            //si es / no hace nada, porque es un comentario, así que solo pasamos al sig. caracter
+
+                        } else {
+                            //hay que poner que es error, pero no sé como ponerlo exactamente
+                        }
+                        break;
                     case '*':
                         codigo = codigo + caracter;
                         lectura = buffer.read();
@@ -57,6 +78,7 @@ public class analizador_lexico {
                         } else {
                             //hay que poner que es error, pero no sé como ponerlo exactamente
                         }
+                        lectura = buffer.read();
                         break;
 
                     case '|':
@@ -69,6 +91,7 @@ public class analizador_lexico {
                         } else {
                             //hay que poner que es error, pero no sé como ponerlo exactamente
                         }
+                        lectura = buffer.read();
                         break;
 
                     case '&':
@@ -81,61 +104,73 @@ public class analizador_lexico {
                         } else {
                             //hay que poner que es error, pero no sé como ponerlo exactamente
                         }
+                        lectura = buffer.read();
                         break;
 
                     case '=':
                         codigo = codigo + caracter;
                         lista_tokens.add(new Token(codigo, "-"));
+                        lectura = buffer.read();
                         break;
 
                     case ',':
                         codigo = codigo + caracter;
                         lista_tokens.add(new Token(codigo, "-"));
+                        lectura = buffer.read();
                         break;
 
                     case ';':
                         codigo = codigo + caracter;
                         lista_tokens.add(new Token(codigo, "-"));
+                        lectura = buffer.read();
                         break;
 
                     case '+':
                         codigo = codigo + caracter;
                         lista_tokens.add(new Token(codigo, "-"));
+                        lectura = buffer.read();
                         break;
 
                     case '-':
                         codigo = codigo + caracter;
                         lista_tokens.add(new Token(codigo, "-"));
+                        lectura = buffer.read();
                         break;
 
                     case '(':
                         codigo = codigo + caracter;
                         lista_tokens.add(new Token(codigo, "-"));
+                        lectura = buffer.read();
                         break;
 
                     case ')':
                         codigo = codigo + caracter;
                         lista_tokens.add(new Token(codigo, "-"));
+                        lectura = buffer.read();
                         break;
 
                     case '{':
                         codigo = codigo + caracter;
                         lista_tokens.add(new Token(codigo, "-"));
+                        lectura = buffer.read();
                         break;
 
                     case '}':
                         codigo = codigo + caracter;
                         lista_tokens.add(new Token(codigo, "-"));
+                        lectura = buffer.read();
                         break;
 
                     case '<':
                         codigo = codigo + caracter;
                         lista_tokens.add(new Token(codigo, "-"));
+                        lectura = buffer.read();
                         break;
 
                     case '>':
                         codigo = codigo + caracter;
                         lista_tokens.add(new Token(codigo, "-"));
+                        lectura = buffer.read();
                         break;
                 }
             }
