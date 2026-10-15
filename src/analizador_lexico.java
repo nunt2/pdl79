@@ -16,8 +16,9 @@ public class analizador_lexico {
         this.ficheroTokens = ficheroTokens;
     }
 
-    private void genToken(String codigo, String atributo) {
+    private Token genToken(String codigo, String atributo) {
         ficheroTokens.println("<" + codigo + ", " + (atributo == null ? "" : atributo) + ">");
+        return new Token(codigo, atributo);
     }
 
     public static void crear_token(BufferedReader buffer) {
