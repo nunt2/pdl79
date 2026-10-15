@@ -34,9 +34,8 @@ public class analizador_lexico {
 
     }
 
-    private Token genToken(Token token , String atributo) {
-        ficheroTokens.println("<" + codigo + ", " + (atributo == null ? "" : atributo) + ">");
-        return new Token(codigo, atributo);
+    private void genToken(Token token) {
+        ficheroTokens.println("<" + token.codigo + ", " + (token.atributo == null ? "" : token.atributo) + ">");
     }
 
     public static void crear_token(BufferedReader buffer) {
@@ -83,7 +82,61 @@ public class analizador_lexico {
                             //hay que poner que es error, pero no sé como ponerlo exactamente
                         }
                         break;
+
+                    case '=':
+                        codigo = codigo + caracter;
+                        lista_tokens.add(new Token(codigo, "-"));
+                        break;
+
+                    case ',':
+                        codigo = codigo + caracter;
+                        lista_tokens.add(new Token(codigo, "-"));
+                        break;
+
+                    case ';':
+                        codigo = codigo + caracter;
+                        lista_tokens.add(new Token(codigo, "-"));
+                        break;
+
                     case '+':
+                        codigo = codigo + caracter;
+                        lista_tokens.add(new Token(codigo, "-"));
+                        break;
+
+                    case '-':
+                        codigo = codigo + caracter;
+                        lista_tokens.add(new Token(codigo, "-"));
+                        break;
+
+                    case '(':
+                        codigo = codigo + caracter;
+                        lista_tokens.add(new Token(codigo, "-"));
+                        break;
+
+                    case ')':
+                        codigo = codigo + caracter;
+                        lista_tokens.add(new Token(codigo, "-"));
+                        break;
+
+                    case '{':
+                        codigo = codigo + caracter;
+                        lista_tokens.add(new Token(codigo, "-"));
+                        break;
+
+                    case '}':
+                        codigo = codigo + caracter;
+                        lista_tokens.add(new Token(codigo, "-"));
+                        break;
+
+                    case '<':
+                        codigo = codigo + caracter;
+                        lista_tokens.add(new Token(codigo, "-"));
+                        break;
+
+                    case '>':
+                        codigo = codigo + caracter;
+                        lista_tokens.add(new Token(codigo, "-"));
+                        break;
                 }
             }
 
