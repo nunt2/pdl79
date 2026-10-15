@@ -1,8 +1,8 @@
 
 public class Token {
 
-    String codigo;
-    String atributo;
+    static String codigo;
+    static String atributo;
 
     public Token(String cod, String atrib) {
         codigo = cod;

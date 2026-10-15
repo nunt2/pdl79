@@ -7,13 +7,31 @@ import java.util.ArrayList;
 
 public class analizador_lexico {
 
-    static final int MAX_ENTERO = 32767;
+    public static final int MAX_ENTERO = 32767;
     static final int MAX_CADENA = 64;
     private final PrintWriter ficheroTokens;
-    ArrayList<String> palabras_reservadas = new ArrayList<String>();
+    public static ArrayList<String> palabras_reservadas = new ArrayList<String>();
+    public static ArrayList<Token> lista_tokens = new ArrayList<Token>();
 
     public analizador_lexico(PrintWriter ficheroTokens) {
         this.ficheroTokens = ficheroTokens;
+        //Añadimos las palabras reservadas a la lista
+        palabras_reservadas.add("boolean");
+        palabras_reservadas.add("echo");
+        palabras_reservadas.add("float");
+        palabras_reservadas.add("function");
+        palabras_reservadas.add("if");
+        palabras_reservadas.add("int");
+        palabras_reservadas.add("let");
+        palabras_reservadas.add("prompt");
+        palabras_reservadas.add("return");
+        palabras_reservadas.add("string");
+        palabras_reservadas.add("void");
+        palabras_reservadas.add("while");
+        palabras_reservadas.add("true");
+        palabras_reservadas.add("false");
+        //No se si hay mas palabras reservadas, habría que repasarlas
+
     }
 
     private Token genToken(String codigo, String atributo) {
@@ -26,10 +44,13 @@ public class analizador_lexico {
         try {
             int lectura = buffer.read();
             char caracter;
-            if (lectura >= 0) {
+            while (lectura >= 0) {
                 caracter = (char) lectura;
+                switch (caracter) {
 
+                }
             }
+
         } catch (Exception e) {
             System.out.println("Error al leer el archivo");
         }
