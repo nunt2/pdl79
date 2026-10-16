@@ -30,7 +30,7 @@ public class analizador_lexico {
         palabras_reservadas.add("while");
         palabras_reservadas.add("true");
         palabras_reservadas.add("false");
-        //No se si hay mas palabras reservadas, habría que repasarlas
+        //No se si hay mas palabras reservadas, habría que repasarlas PD:creo que están todas
 
     }
 
@@ -38,6 +38,34 @@ public class analizador_lexico {
         ficheroTokens.println("<" + token.codigo + ", " + (token.atributo == null ? "" : token.atributo) + ">");
     }
 
+    private static boolean esLetra(char c) {
+        return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
+    }
+
+    private static boolean esDigito(char c) {
+        return c >= '0' && c <= '9';
+    }
+    
+    private static String nombreToken(String simbolo) {
+        switch (simbolo) {
+            case "=": return "ASIG";
+            case "*=": return "ASIGM";
+            case ",": return "COMA";
+            case ";": return "PCOMA";
+            case "+": return "SUMA";
+            case "-": return "RESTA";
+            case "<": return "MENOR";
+            case ">": return "MAYOR";
+            case "(": return "PARA";
+            case ")": return "PARC";
+            case "{": return "LLAVEA";
+            case "}": return "LLAVEC";
+            case "&&": return "AND";
+            case "||": return "OR";
+            default: return simbolo;   //Para los ID,REAL,ENTERO o CADENA
+        }
+    }
+    
     public static void crear_token(BufferedReader buffer) {
         //Lee un caracter como un int, -1 si es error
         try {
@@ -189,5 +217,15 @@ public class analizador_lexico {
         } catch (Exception e) {
             System.out.println("Error al abrir el archivo");
         }
+    }
+}
+
+class Token {
+    String codigo;
+    String atributo;
+
+    Token(String codigo, String atributo) {
+        this.codigo = codigo;
+        this.atributo = atributo;
     }
 }
