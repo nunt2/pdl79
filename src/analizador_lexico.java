@@ -1,4 +1,6 @@
 
+package a;
+
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
@@ -12,6 +14,7 @@ public class analizador_lexico {
     private final PrintWriter ficheroTokens;
     public static ArrayList<String> palabras_reservadas = new ArrayList<String>();
     public static ArrayList<Token> lista_tokens = new ArrayList<Token>();
+    static int linea = 1;
 
     public analizador_lexico(PrintWriter ficheroTokens) {
         this.ficheroTokens = ficheroTokens;
@@ -30,7 +33,7 @@ public class analizador_lexico {
         palabras_reservadas.add("while");
         palabras_reservadas.add("true");
         palabras_reservadas.add("false");
-        //No se si hay mas palabras reservadas, habría que repasarlas PD:creo que están todas
+        //No se si hay mas palabras reservadas, habría que repasarlas
 
     }
 
@@ -66,6 +69,10 @@ public class analizador_lexico {
         }
     }
     
+    private static void error(int codigo, int lineaError, String mensaje) {
+        throw new ErrorLexico(codigo, lineaError, mensaje);
+    }
+    
     public static void crear_token(BufferedReader buffer) {
         //Lee un caracter como un int, -1 si es error
         try {
@@ -79,6 +86,8 @@ public class analizador_lexico {
                         lectura = buffer.read();
                         caracter = (char) lectura;
                         if (caracter == '*') {
+                        	int lineaComentario = linea;
+                            boolean cerrado = false;
                             lectura = buffer.read();
                             caracter = (char) lectura;
                             while (caracter != '*') {
@@ -87,13 +96,31 @@ public class analizador_lexico {
                             }
                             lectura = buffer.read();
                             caracter = (char) lectura;
-                            if (caracter != '/') {
-                                //es error, porque no han cerrado bien el comentario
+                            while (!cerrado) {
+                                if (lectura < 0) {
+                                    //es error,porque no han cerrado bien el comentario
+                                    error(9, lineaComentario, "Comentario sin cerrar");
+                                }
+                                if (caracter == '\n') {
+                                    linea++;
+                                }
+                                if (caracter == '*') {
+                                    lectura = buffer.read();
+                                    caracter = (char) lectura;
+                                    if (caracter == '/') {
+                                        cerrado = true;
+                                    }
+                                    //si no es /,vuelve a mirar por si es otro *,un salto de línea o el final
+                                } else {
+                                    lectura = buffer.read();
+                                    caracter = (char) lectura;
+                                }
                             }
-                            //si es / no hace nada, porque es un comentario, así que solo pasamos al sig. caracter
+                            //si es / no hace nada,porque es un comentario,así que pasa al siguinete
+                            lectura = buffer.read();
 
                         } else {
-                            //hay que poner que es error, pero no sé como ponerlo exactamente
+                            error(8, linea, "Se esperaba un '*' después del '/'");
                         }
                         break;
                     case '*':
@@ -104,7 +131,7 @@ public class analizador_lexico {
                             codigo = codigo + caracter;
                             lista_tokens.add(new Token(codigo, "-"));
                         } else {
-                            //hay que poner que es error, pero no sé como ponerlo exactamente
+                        	error(4, linea, "Se esperaba un '=' después del '*'");
                         }
                         lectura = buffer.read();
                         break;
@@ -117,7 +144,7 @@ public class analizador_lexico {
                             codigo = codigo + caracter;
                             lista_tokens.add(new Token(codigo, "-"));
                         } else {
-                            //hay que poner que es error, pero no sé como ponerlo exactamente
+                        	error(5, linea, "Se esperaba un '|' después del '|'");
                         }
                         lectura = buffer.read();
                         break;
@@ -130,7 +157,7 @@ public class analizador_lexico {
                             codigo = codigo + caracter;
                             lista_tokens.add(new Token(codigo, "-"));
                         } else {
-                            //hay que poner que es error, pero no sé como ponerlo exactamente
+                            error(5, linea, "Se esperaba un '&' después del '&'");
                         }
                         lectura = buffer.read();
                         break;
@@ -200,6 +227,18 @@ public class analizador_lexico {
                         lista_tokens.add(new Token(codigo, "-"));
                         lectura = buffer.read();
                         break;
+                        
+                      //Delimitadores (Del)
+                    case ' ':
+                    case '\n':
+                    case '\r':
+                    case '\t':
+                        if (caracter == '\n') {
+                            linea++;
+                        }
+                        lectura = buffer.read();
+                        break;
+                 //falta caso de cadenas y del resto de cosas como default, dig,letras...
                 }
             }
 
@@ -224,8 +263,19 @@ class Token {
     String codigo;
     String atributo;
 
-    Token(String codigo, String atributo) {
-        this.codigo = codigo;
-        this.atributo = atributo;
+    Token(String cod, String atrib) {
+        codigo = cod;
+        atributo = atrib;
+    }
+    
+    class ErrorLexico extends RuntimeException {
+        int codigo;
+        int linea;
+//Muestra error según el criterio
+        ErrorLexico(int cod, int line, String mensaje) {
+            super(mensaje);
+            codigo = cod;
+            linea = line;
+        }
     }
 }
