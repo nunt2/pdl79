@@ -1,5 +1,3 @@
-
-
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
@@ -237,7 +235,34 @@ public class analizador_lexico {
                         }
                         lectura = buffer.read();
                         break;
-                 //falta caso de cadenas y del resto de cosas como default, dig,letras...
+                        
+                      //Cadenas: lo identifica entre comillas simples,y en el fichero de tokens lo escribe con comillas dobles PD:he aprendido que 
+                    case '\'': {
+                        int lineaCadena = linea;
+                        String cadena = "";
+                        int cont = 0;
+                        lectura = buffer.read();
+                        caracter = (char) lectura;
+                        while (lectura >= 0 && caracter != '\'') {
+                            if (caracter == '\n') {
+                                linea++; //error(10, lineaCadena, "Cadena con salto de línea"); //eso si no se puede salto de lineas en cadena,que no se :( y Jorge me ignora y no me quiere contestar
+                            }
+                            cadena = cadena + caracter;
+                            cont++;
+                            lectura = buffer.read();
+                            caracter = (char) lectura;
+                        }
+                        if (lectura < 0) {
+                            error(3, lineaCadena, "Cadena sin cerrar");
+                        }
+                        if (cont > MAX_CADENA) {
+                            error(7, lineaCadena, "Cadena fuera de rango (máximo " + MAX_CADENA + " caracteres)");
+                        }
+                        lista_tokens.add(new Token("CADENA", "\"" + cadena + "\""));
+                        lectura = buffer.read();
+                        break;
+                    }
+                 //falta caso del resto de cosas como default, dig,letras...
                 }
             }
 
