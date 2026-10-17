@@ -12,6 +12,7 @@ public class analizador_lexico {
     public static ArrayList<String> palabras_reservadas = new ArrayList<String>();
     public static ArrayList<Token> lista_tokens = new ArrayList<Token>();
     static int linea = 1;
+    public static ArrayList<String> errores = new ArrayList<String>();
 
     public analizador_lexico(PrintWriter ficheroTokens) {
         this.ficheroTokens = ficheroTokens;
@@ -67,7 +68,7 @@ public class analizador_lexico {
     }
     
     private static void error(int codigo, int lineaError, String mensaje) {
-        throw new ErrorLexico(codigo, lineaError, mensaje);
+        throw new Token.ErrorLexico(codigo, lineaError, mensaje);
     }
     
     public static void crear_token(BufferedReader buffer) {
@@ -256,6 +257,7 @@ public class analizador_lexico {
                             error(3, lineaCadena, "Cadena sin cerrar");
                         }
                         if (cont > MAX_CADENA) {
+                        	lectura = buffer.read();
                             error(7, lineaCadena, "Cadena fuera de rango (máximo " + MAX_CADENA + " caracteres)");
                         }
                         lista_tokens.add(new Token("CADENA", "\"" + cadena + "\""));
@@ -314,8 +316,11 @@ public class analizador_lexico {
                 }
             }
 
-        } catch (Exception e) {
-            System.out.println("Error al leer el archivo");
+        } catch (Token.ErrorLexico e) {
+            errores.add("Error léxico (línea " + e.linea + "): " + e.getMessage());
+        }
+        catch (java.io.IOException e) {
+        System.out.println("Error al leer el archivo: " + e.getMessage());
         }
     }
 
@@ -340,7 +345,7 @@ class Token {
         atributo = atrib;
     }
     
-    class ErrorLexico extends RuntimeException {
+    static class ErrorLexico extends RuntimeException {
         int codigo;
         int linea;
 //Muestra error según el criterio
