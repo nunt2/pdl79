@@ -67,7 +67,7 @@ public class analizador_lexico {
     }
     
     private static void error(int codigo, int lineaError, String mensaje) {
-        throw new ErrorLexico(codigo, lineaError, mensaje);
+        throw new Token.ErrorLexico(codigo, lineaError, mensaje);
     }
     
     public static void crear_token(BufferedReader buffer) {
@@ -292,7 +292,7 @@ class Token {
         atributo = atrib;
     }
     
-    class ErrorLexico extends RuntimeException {
+    static class ErrorLexico extends RuntimeException {
         int codigo;
         int linea;
 //Muestra error según el criterio
