@@ -12,7 +12,6 @@ public class analizador_lexico {
     public static ArrayList<String> palabras_reservadas = new ArrayList<String>();
     public static ArrayList<Token> lista_tokens = new ArrayList<Token>();
     static int linea = 1;
-    public static ArrayList<String> errores = new ArrayList<String>();
 
     public analizador_lexico(PrintWriter ficheroTokens) {
         this.ficheroTokens = ficheroTokens;
@@ -68,7 +67,7 @@ public class analizador_lexico {
     }
     
     private static void error(int codigo, int lineaError, String mensaje) {
-        throw new Token.ErrorLexico(codigo, lineaError, mensaje);
+        throw new ErrorLexico(codigo, lineaError, mensaje);
     }
     
     public static void crear_token(BufferedReader buffer) {
@@ -246,7 +245,7 @@ public class analizador_lexico {
                         caracter = (char) lectura;
                         while (lectura >= 0 && caracter != '\'') {
                             if (caracter == '\n') {
-                                linea++; //error(10, lineaCadena, "Cadena con salto de línea"); //eso si no se puede salto de lineas en cadena,que no se :( y Jorge me ignora y no me quiere contestar
+                                linea++; 
                             }
                             cadena = cadena + caracter;
                             cont++;
@@ -257,22 +256,66 @@ public class analizador_lexico {
                             error(3, lineaCadena, "Cadena sin cerrar");
                         }
                         if (cont > MAX_CADENA) {
-                            lectura = buffer.read();
                             error(7, lineaCadena, "Cadena fuera de rango (máximo " + MAX_CADENA + " caracteres)");
                         }
                         lista_tokens.add(new Token("CADENA", "\"" + cadena + "\""));
                         lectura = buffer.read();
                         break;
                     }
-                 //falta caso del resto de cosas como default, dig,letras...
+                   
+                    default:
+                        if (esLetra(caracter)) {
+                            String lexema = "";
+                            while (esLetra(caracter) || esDigito(caracter)) {
+                                lexema = lexema + caracter;
+                                lectura = buffer.read();
+                                caracter = (char) lectura;
+                            }
+                            if (palabras_reservadas.contains(lexema)) {
+                                lista_tokens.add(new Token(lexema.toUpperCase(), null));
+                            } else {
+                                lista_tokens.add(new Token("ID", lexema));
+                            }
+                        } 
+                        else if (esDigito(caracter)) {
+                            int numero = 0;
+                            String lexema = "";
+                            while (esDigito(caracter)) {
+                                if (numero <= MAX_ENTERO) {
+                                    numero = numero * 10 + (caracter - '0');
+                                }
+                                lexema = lexema + caracter;
+                                lectura = buffer.read();
+                                caracter = (char) lectura;
+                            }
+                            if (caracter == '.') {
+                                lexema = lexema + caracter;
+                                lectura = buffer.read();
+                                caracter = (char) lectura;
+                                if (!esDigito(caracter)) {
+                                    error(2, linea, "Faltan los digitos del decimal para que sea un real");
+                                }
+                                while (esDigito(caracter)) {
+                                    lexema = lexema + caracter;
+                                    lectura = buffer.read();
+                                    caracter = (char) lectura;
+                                }
+                                lista_tokens.add(new Token("REAL", lexema));
+                            } else {
+                                if (numero > MAX_ENTERO) {
+                                    error(6, linea, "Entero fuera de rango (máximo " + MAX_ENTERO + ")");
+                                }
+                                lista_tokens.add(new Token("ENTERO", String.valueOf(numero)));
+                            }
+                        } else {
+                            error(1, linea, "Carácter no válido: '" + caracter + "'");
+                        }
+                        break;
                 }
             }
 
-        } catch (Token.ErrorLexico e) {
-            errores.add("Error léxico (línea " + e.linea + "): " + e.getMessage());
-        }
-        catch (java.io.IOException e) {
-        System.out.println("Error al leer el archivo: " + e.getMessage());
+        } catch (Exception e) {
+            System.out.println("Error al leer el archivo");
         }
     }
 
@@ -297,7 +340,7 @@ class Token {
         atributo = atrib;
     }
     
-    static class ErrorLexico extends RuntimeException {
+    class ErrorLexico extends RuntimeException {
         int codigo;
         int linea;
 //Muestra error según el criterio
