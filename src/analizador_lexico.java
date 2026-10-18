@@ -1,3 +1,4 @@
+
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
@@ -46,31 +47,46 @@ public class analizador_lexico {
     private static boolean esDigito(char c) {
         return c >= '0' && c <= '9';
     }
-    
+
     private static String nombreToken(String simbolo) {
         switch (simbolo) {
-            case "=": return "ASIG";
-            case "*=": return "ASIGM";
-            case ",": return "COMA";
-            case ";": return "PCOMA";
-            case "+": return "SUMA";
-            case "-": return "RESTA";
-            case "<": return "MENOR";
-            case ">": return "MAYOR";
-            case "(": return "PARA";
-            case ")": return "PARC";
-            case "{": return "LLAVEA";
-            case "}": return "LLAVEC";
-            case "&&": return "AND";
-            case "||": return "OR";
-            default: return simbolo;   //Para los ID,REAL,ENTERO o CADENA
+            case "=":
+                return "ASIG";
+            case "*=":
+                return "ASIGM";
+            case ",":
+                return "COMA";
+            case ";":
+                return "PCOMA";
+            case "+":
+                return "SUMA";
+            case "-":
+                return "RESTA";
+            case "<":
+                return "MENOR";
+            case ">":
+                return "MAYOR";
+            case "(":
+                return "PARA";
+            case ")":
+                return "PARC";
+            case "{":
+                return "LLAVEA";
+            case "}":
+                return "LLAVEC";
+            case "&&":
+                return "AND";
+            case "||":
+                return "OR";
+            default:
+                return simbolo;   //Para los ID,REAL,ENTERO o CADENA
         }
     }
-    
+
     private static void error(int codigo, int lineaError, String mensaje) {
         throw new Token.ErrorLexico(codigo, lineaError, mensaje);
     }
-    
+
     public static void crear_token(BufferedReader buffer) {
         //Lee un caracter como un int, -1 si es error
         try {
@@ -84,14 +100,8 @@ public class analizador_lexico {
                         lectura = buffer.read();
                         caracter = (char) lectura;
                         if (caracter == '*') {
-                        	int lineaComentario = linea;
+                            int lineaComentario = linea;
                             boolean cerrado = false;
-                            lectura = buffer.read();
-                            caracter = (char) lectura;
-                            while (caracter != '*') {
-                                lectura = buffer.read();
-                                caracter = (char) lectura;
-                            }
                             lectura = buffer.read();
                             caracter = (char) lectura;
                             while (!cerrado) {
@@ -129,7 +139,7 @@ public class analizador_lexico {
                             codigo = codigo + caracter;
                             lista_tokens.add(new Token(codigo, "-"));
                         } else {
-                        	error(4, linea, "Se esperaba un '=' después del '*'");
+                            error(4, linea, "Se esperaba un '=' después del '*'");
                         }
                         lectura = buffer.read();
                         break;
@@ -142,7 +152,7 @@ public class analizador_lexico {
                             codigo = codigo + caracter;
                             lista_tokens.add(new Token(codigo, "-"));
                         } else {
-                        	error(5, linea, "Se esperaba un '|' después del '|'");
+                            error(5, linea, "Se esperaba un '|' después del '|'");
                         }
                         lectura = buffer.read();
                         break;
@@ -225,8 +235,8 @@ public class analizador_lexico {
                         lista_tokens.add(new Token(codigo, "-"));
                         lectura = buffer.read();
                         break;
-                        
-                      //Delimitadores (Del)
+
+                    //Delimitadores (Del)
                     case ' ':
                     case '\n':
                     case '\r':
@@ -236,8 +246,8 @@ public class analizador_lexico {
                         }
                         lectura = buffer.read();
                         break;
-                        
-                      //Cadenas: lo identifica entre comillas simples,y en el fichero de tokens lo escribe con comillas dobles PD:he aprendido que 
+
+                    //Cadenas: lo identifica entre comillas simples,y en el fichero de tokens lo escribe con comillas dobles PD:he aprendido que 
                     case '\'': {
                         int lineaCadena = linea;
                         String cadena = "";
@@ -246,7 +256,7 @@ public class analizador_lexico {
                         caracter = (char) lectura;
                         while (lectura >= 0 && caracter != '\'') {
                             if (caracter == '\n') {
-                                linea++; 
+                                linea++;
                             }
                             cadena = cadena + caracter;
                             cont++;
@@ -257,14 +267,14 @@ public class analizador_lexico {
                             error(3, lineaCadena, "Cadena sin cerrar");
                         }
                         if (cont > MAX_CADENA) {
-                        	lectura = buffer.read();
+                            lectura = buffer.read();
                             error(7, lineaCadena, "Cadena fuera de rango (máximo " + MAX_CADENA + " caracteres)");
                         }
                         lista_tokens.add(new Token("CADENA", "\"" + cadena + "\""));
                         lectura = buffer.read();
                         break;
                     }
-                   
+
                     default:
                         if (esLetra(caracter)) {
                             String lexema = "";
@@ -278,8 +288,7 @@ public class analizador_lexico {
                             } else {
                                 lista_tokens.add(new Token("ID", lexema));
                             }
-                        } 
-                        else if (esDigito(caracter)) {
+                        } else if (esDigito(caracter)) {
                             int numero = 0;
                             String lexema = "";
                             while (esDigito(caracter)) {
@@ -318,9 +327,8 @@ public class analizador_lexico {
 
         } catch (Token.ErrorLexico e) {
             errores.add("Error léxico (línea " + e.linea + "): " + e.getMessage());
-        }
-        catch (java.io.IOException e) {
-        System.out.println("Error al leer el archivo: " + e.getMessage());
+        } catch (java.io.IOException e) {
+            System.out.println("Error al leer el archivo: " + e.getMessage());
         }
     }
 
@@ -337,6 +345,7 @@ public class analizador_lexico {
 }
 
 class Token {
+
     String codigo;
     String atributo;
 
@@ -344,11 +353,13 @@ class Token {
         codigo = cod;
         atributo = atrib;
     }
-    
+
     static class ErrorLexico extends RuntimeException {
+
         int codigo;
         int linea;
 //Muestra error según el criterio
+
         ErrorLexico(int cod, int line, String mensaje) {
             super(mensaje);
             codigo = cod;
