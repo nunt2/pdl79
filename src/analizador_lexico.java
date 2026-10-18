@@ -37,7 +37,7 @@ public class analizador_lexico {
     }
 
     private void genToken(Token token) {
-        ficheroTokens.println("<" + token.codigo + ", " + (token.atributo == null ? "" : token.atributo) + ">");
+       ficheroTokens.println("<" + nombreToken(token.codigo) + ", " + (token.atributo == null || token.atributo.equals("-") ? "" : token.atributo) + ">");
     }
 
     private static boolean esLetra(char c) {
@@ -247,7 +247,7 @@ public class analizador_lexico {
                         lectura = buffer.read();
                         break;
 
-                    //Cadenas: lo identifica entre comillas simples,y en el fichero de tokens lo escribe con comillas dobles PD:he aprendido que 
+                    //Cadenas: lo identifica entre comillas simples,y en el fichero de tokens lo escribe con comillas dobles 
                     case '\'': {
                         int lineaCadena = linea;
                         String cadena = "";
@@ -276,9 +276,9 @@ public class analizador_lexico {
                     }
 
                     default:
-                        if (esLetra(caracter)) {
+                        if (esLetra(caracter) || caracter == '_') {
                             String lexema = "";
-                            while (esLetra(caracter) || esDigito(caracter)) {
+                            while (esLetra(caracter) || esDigito(caracter) || caracter == '_') {
                                 lexema = lexema + caracter;
                                 lectura = buffer.read();
                                 caracter = (char) lectura;
@@ -326,7 +326,7 @@ public class analizador_lexico {
             }
 
         } catch (Token.ErrorLexico e) {
-            errores.add("Error léxico (línea " + e.linea + "): " + e.getMessage());
+            errores.add("Error léxico " + e.codigo + " (línea " + e.linea + "): " + e.getMessage());
         } catch (java.io.IOException e) {
             System.out.println("Error al leer el archivo: " + e.getMessage());
         }
