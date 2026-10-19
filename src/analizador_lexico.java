@@ -37,7 +37,7 @@ public class analizador_lexico {
     }
 
     private void genToken(Token token) {
-       ficheroTokens.println("<" + nombreToken(token.codigo) + ", " + (token.atributo == null || token.atributo.equals("-") ? "" : token.atributo) + ">");
+        ficheroTokens.println("<" + nombreToken(token.codigo) + ", " + (token.atributo == null || token.atributo.equals("-") ? "" : token.atributo) + ">");
     }
 
     private static boolean esLetra(char c) {
