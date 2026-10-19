@@ -34,7 +34,6 @@ public class analizador_lexico {
         palabras_reservadas.add("true");
         palabras_reservadas.add("false");
         //No se si hay mas palabras reservadas, habría que repasarlas
-
     }
 
     private void genToken() {
@@ -42,7 +41,7 @@ public class analizador_lexico {
         Token token;
         while (it.hasNext()) {
             token = it.next();
-            ficheroTokens.println("<" + token.codigo + ", " + (token.atributo == null || token.atributo.equals("-") ? "" : token.atributo) + ">");
+            ficheroTokens.println("< " + token.codigo + ", " + (token.atributo == null || token.atributo.equals("-") ? "-" : token.atributo) + " >");
         }
     }
 
@@ -362,8 +361,9 @@ public class analizador_lexico {
             PDL.genToken();
             fichero_tokens.close();
             buffer.close();
-            for (String e : errores) 
-                 System.err.println(e);         
+            for (String e : errores) {
+                System.err.println(e);
+            }
 
         } catch (Exception e) {
             System.out.println("Error al abrir el archivo");
