@@ -41,7 +41,7 @@ public class analizador_lexico {
         Token token;
         while (it.hasNext()) {
             token = it.next();
-            ficheroTokens.println("<" + token.codigo + ", " + (token.atributo == null || token.atributo.equals("-") ? "-" : token.atributo) + ">");
+            ficheroTokens.println("< " + token.codigo + ", " + (token.atributo == null || token.atributo.equals("-") ? "-" : token.atributo) + " >");
         }
     }
 
