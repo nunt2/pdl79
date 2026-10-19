@@ -353,6 +353,13 @@ public class analizador_lexico {
             PrintWriter fichero_tokens = new PrintWriter("fichero_tokens");
             analizador_lexico PDL = new analizador_lexico(fichero_tokens);
             PDL.analizar(buffer);
+            /*Esto es un bucle para ver la lista de tokens que se crea, porque no se imprime nada en el archivo fichero_tokens
+            Iterator<Token> it = PDL.lista_tokens.iterator();
+            while (it.hasNext()) {
+                Token prueba = it.next();
+                System.out.println("" + prueba.codigo + "," + prueba.atributo);
+            }
+             */
             PDL.genToken();
             buffer.close();
 
