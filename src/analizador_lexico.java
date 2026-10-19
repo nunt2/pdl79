@@ -2,7 +2,6 @@
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
-import java.io.FileWriter;
 import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -350,7 +349,7 @@ public class analizador_lexico {
         try {
             FileReader fuente = new FileReader(archivo);
             BufferedReader buffer = new BufferedReader(fuente);
-            PrintWriter fichero_tokens = new PrintWriter("fichero_tokens");
+            PrintWriter fichero_tokens = new PrintWriter("fichero_tokens.txt");
             analizador_lexico PDL = new analizador_lexico(fichero_tokens);
             PDL.analizar(buffer);
             /*Esto es un bucle para ver la lista de tokens que se crea, porque no se imprime nada en el archivo fichero_tokens
