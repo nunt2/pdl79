@@ -37,8 +37,11 @@ public class analizador_lexico {
 
     }
 
-    private void genToken(Token token) {
-        ficheroTokens.println("<" + nombreToken(token.codigo) + ", " + (token.atributo == null || token.atributo.equals("-") ? "" : token.atributo) + ">");
+    private void genToken() {
+        Token token = lista_tokens.getFirst();
+        while (token.) {
+            ficheroTokens.println("<" + nombreToken(token.codigo) + ", " + (token.atributo == null || token.atributo.equals("-") ? "" : token.atributo) + ">");
+        }
     }
 
     private static boolean esLetra(char c) {
@@ -142,7 +145,7 @@ public class analizador_lexico {
                         caracter = (char) lectura;
                         if (caracter == '=') {
                             codigo = codigo + caracter;
-                            lista_tokens.add(new Token(nombreToken(codigo), "-"));
+                            lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
                         } else {
                             error(4, linea, "Se esperaba un '=' después del '*'");
                         }
@@ -155,7 +158,7 @@ public class analizador_lexico {
                         caracter = (char) lectura;
                         if (caracter == '|') {
                             codigo = codigo + caracter;
-                            lista_tokens.add(new Token(nombreToken(codigo), "-"));
+                            lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
                         } else {
                             error(5, linea, "Se esperaba un '|' después del '|'");
                         }
@@ -168,7 +171,7 @@ public class analizador_lexico {
                         caracter = (char) lectura;
                         if (caracter == '&') {
                             codigo = codigo + caracter;
-                            lista_tokens.add(new Token(nombreToken(codigo), "-"));
+                            lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
                         } else {
                             error(5, linea, "Se esperaba un '&' después del '&'");
                         }
@@ -177,67 +180,67 @@ public class analizador_lexico {
 
                     case '=':
                         codigo = codigo + caracter;
-                        lista_tokens.add(new Token(nombreToken(codigo), "-"));
+                        lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
                         lectura = buffer.read();
                         break;
 
                     case ',':
                         codigo = codigo + caracter;
-                        lista_tokens.add(new Token(nombreToken(codigo), "-"));
+                        lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
                         lectura = buffer.read();
                         break;
 
                     case ';':
                         codigo = codigo + caracter;
-                        lista_tokens.add(new Token(nombreToken(codigo), "-"));
+                        lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
                         lectura = buffer.read();
                         break;
 
                     case '+':
                         codigo = codigo + caracter;
-                        lista_tokens.add(new Token(nombreToken(codigo), "-"));
+                        lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
                         lectura = buffer.read();
                         break;
 
                     case '-':
                         codigo = codigo + caracter;
-                        lista_tokens.add(new Token(nombreToken(codigo), "-"));
+                        lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
                         lectura = buffer.read();
                         break;
 
                     case '(':
                         codigo = codigo + caracter;
-                        lista_tokens.add(new Token(nombreToken(codigo), "-"));
+                        lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
                         lectura = buffer.read();
                         break;
 
                     case ')':
                         codigo = codigo + caracter;
-                        lista_tokens.add(new Token(nombreToken(codigo), "-"));
+                        lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
                         lectura = buffer.read();
                         break;
 
                     case '{':
                         codigo = codigo + caracter;
-                        lista_tokens.add(new Token(nombreToken(codigo), "-"));
+                        lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
                         lectura = buffer.read();
                         break;
 
                     case '}':
                         codigo = codigo + caracter;
-                        lista_tokens.add(new Token(nombreToken(codigo), "-"));
+                        lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
                         lectura = buffer.read();
                         break;
 
                     case '<':
                         codigo = codigo + caracter;
-                        lista_tokens.add(new Token(nombreToken(codigo), "-"));
+                        lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
                         lectura = buffer.read();
                         break;
 
                     case '>':
                         codigo = codigo + caracter;
-                        lista_tokens.add(new Token(nombreToken(codigo), "-"));
+                        lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
                         lectura = buffer.read();
                         break;
 
@@ -275,7 +278,7 @@ public class analizador_lexico {
                             lectura = buffer.read();
                             error(7, lineaCadena, "Cadena fuera de rango (máximo " + MAX_CADENA + " caracteres)");
                         }
-                        lista_tokens.add(new Token("CADENA", "\"" + cadena + "\""));
+                        lista_tokens.addLast(new Token("CADENA", "\"" + cadena + "\""));
                         lectura = buffer.read();
                         break;
                     }
@@ -290,9 +293,9 @@ public class analizador_lexico {
                             }
                             // Si es palabra reservada no debería lanzar error?
                             if (palabras_reservadas.contains(lexema)) {
-                                lista_tokens.add(new Token(lexema.toUpperCase(), null));
+                                lista_tokens.addLast(new Token(lexema.toUpperCase(), null));
                             } else {
-                                lista_tokens.add(new Token("ID", lexema));
+                                lista_tokens.addLast(new Token("ID", lexema));
                             }
                         } else if (esDigito(caracter)) {
                             int numero = 0;
@@ -317,12 +320,12 @@ public class analizador_lexico {
                                     lectura = buffer.read();
                                     caracter = (char) lectura;
                                 }
-                                lista_tokens.add(new Token("REAL", lexema));
+                                lista_tokens.addLast(new Token("REAL", lexema));
                             } else {
                                 if (numero > MAX_ENTERO) {
                                     error(6, linea, "Entero fuera de rango (máximo " + MAX_ENTERO + ")");
                                 }
-                                lista_tokens.add(new Token("ENTERO", String.valueOf(numero)));
+                                lista_tokens.addLast(new Token("ENTERO", String.valueOf(numero)));
                             }
                         } else {
                             error(1, linea, "Carácter no válido: '" + caracter + "'");
@@ -347,6 +350,8 @@ public class analizador_lexico {
             PrintWriter fichero_tokens = new PrintWriter("fichero_tokens");
             analizador_lexico PDL = new analizador_lexico(fichero_tokens);
             PDL.analizar(buffer);
+            PDL.genToken();
+            buffer.close();
 
         } catch (Exception e) {
             System.out.println("Error al abrir el archivo");
