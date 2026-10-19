@@ -360,7 +360,10 @@ public class analizador_lexico {
             }
              */
             PDL.genToken();
+            fichero_tokens.close();
             buffer.close();
+            for (String e : errores) 
+                 System.err.println(e);         
 
         } catch (Exception e) {
             System.out.println("Error al abrir el archivo");
