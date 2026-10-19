@@ -5,6 +5,7 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.PrintWriter;
 import java.util.ArrayList;
+import java.util.Iterator;
 
 public class analizador_lexico {
 
@@ -38,9 +39,11 @@ public class analizador_lexico {
     }
 
     private void genToken() {
-        Token token = lista_tokens.getFirst();
-        while (token.) {
-            ficheroTokens.println("<" + nombreToken(token.codigo) + ", " + (token.atributo == null || token.atributo.equals("-") ? "" : token.atributo) + ">");
+        Iterator<Token> it = lista_tokens.iterator();
+        Token token;
+        while (it.hasNext()) {
+            token = it.next();
+            ficheroTokens.println("<" + token.codigo + ", " + (token.atributo == null || token.atributo.equals("-") ? "" : token.atributo) + ">");
         }
     }
 
