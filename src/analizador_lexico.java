@@ -2,6 +2,7 @@
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.PrintWriter;
 import java.util.ArrayList;
 
@@ -87,7 +88,11 @@ public class analizador_lexico {
         throw new Token.ErrorLexico(codigo, lineaError, mensaje);
     }
 
-    public static void crear_token(BufferedReader buffer) {
+    public static void print(PrintWriter ficheroTokens) {
+
+    }
+
+    public void analizar(BufferedReader buffer) {
         //Lee un caracter como un int, -1 si es error
         try {
             int lectura = buffer.read();
@@ -137,7 +142,7 @@ public class analizador_lexico {
                         caracter = (char) lectura;
                         if (caracter == '=') {
                             codigo = codigo + caracter;
-                            lista_tokens.add(new Token(codigo, "-"));
+                            lista_tokens.add(new Token(nombreToken(codigo), "-"));
                         } else {
                             error(4, linea, "Se esperaba un '=' después del '*'");
                         }
@@ -150,7 +155,7 @@ public class analizador_lexico {
                         caracter = (char) lectura;
                         if (caracter == '|') {
                             codigo = codigo + caracter;
-                            lista_tokens.add(new Token(codigo, "-"));
+                            lista_tokens.add(new Token(nombreToken(codigo), "-"));
                         } else {
                             error(5, linea, "Se esperaba un '|' después del '|'");
                         }
@@ -163,7 +168,7 @@ public class analizador_lexico {
                         caracter = (char) lectura;
                         if (caracter == '&') {
                             codigo = codigo + caracter;
-                            lista_tokens.add(new Token(codigo, "-"));
+                            lista_tokens.add(new Token(nombreToken(codigo), "-"));
                         } else {
                             error(5, linea, "Se esperaba un '&' después del '&'");
                         }
@@ -172,67 +177,67 @@ public class analizador_lexico {
 
                     case '=':
                         codigo = codigo + caracter;
-                        lista_tokens.add(new Token(codigo, "-"));
+                        lista_tokens.add(new Token(nombreToken(codigo), "-"));
                         lectura = buffer.read();
                         break;
 
                     case ',':
                         codigo = codigo + caracter;
-                        lista_tokens.add(new Token(codigo, "-"));
+                        lista_tokens.add(new Token(nombreToken(codigo), "-"));
                         lectura = buffer.read();
                         break;
 
                     case ';':
                         codigo = codigo + caracter;
-                        lista_tokens.add(new Token(codigo, "-"));
+                        lista_tokens.add(new Token(nombreToken(codigo), "-"));
                         lectura = buffer.read();
                         break;
 
                     case '+':
                         codigo = codigo + caracter;
-                        lista_tokens.add(new Token(codigo, "-"));
+                        lista_tokens.add(new Token(nombreToken(codigo), "-"));
                         lectura = buffer.read();
                         break;
 
                     case '-':
                         codigo = codigo + caracter;
-                        lista_tokens.add(new Token(codigo, "-"));
+                        lista_tokens.add(new Token(nombreToken(codigo), "-"));
                         lectura = buffer.read();
                         break;
 
                     case '(':
                         codigo = codigo + caracter;
-                        lista_tokens.add(new Token(codigo, "-"));
+                        lista_tokens.add(new Token(nombreToken(codigo), "-"));
                         lectura = buffer.read();
                         break;
 
                     case ')':
                         codigo = codigo + caracter;
-                        lista_tokens.add(new Token(codigo, "-"));
+                        lista_tokens.add(new Token(nombreToken(codigo), "-"));
                         lectura = buffer.read();
                         break;
 
                     case '{':
                         codigo = codigo + caracter;
-                        lista_tokens.add(new Token(codigo, "-"));
+                        lista_tokens.add(new Token(nombreToken(codigo), "-"));
                         lectura = buffer.read();
                         break;
 
                     case '}':
                         codigo = codigo + caracter;
-                        lista_tokens.add(new Token(codigo, "-"));
+                        lista_tokens.add(new Token(nombreToken(codigo), "-"));
                         lectura = buffer.read();
                         break;
 
                     case '<':
                         codigo = codigo + caracter;
-                        lista_tokens.add(new Token(codigo, "-"));
+                        lista_tokens.add(new Token(nombreToken(codigo), "-"));
                         lectura = buffer.read();
                         break;
 
                     case '>':
                         codigo = codigo + caracter;
-                        lista_tokens.add(new Token(codigo, "-"));
+                        lista_tokens.add(new Token(nombreToken(codigo), "-"));
                         lectura = buffer.read();
                         break;
 
@@ -283,6 +288,7 @@ public class analizador_lexico {
                                 lectura = buffer.read();
                                 caracter = (char) lectura;
                             }
+                            // Si es palabra reservada no debería lanzar error?
                             if (palabras_reservadas.contains(lexema)) {
                                 lista_tokens.add(new Token(lexema.toUpperCase(), null));
                             } else {
@@ -334,10 +340,14 @@ public class analizador_lexico {
 
     public static void main(String[] args) {
         //archivo tiene que ser o la ruta del archivo a leer o el nombre
-        File archivo = new File("fuente.txt");
+        File archivo = new File("prueba.txt");
         try {
             FileReader fuente = new FileReader(archivo);
             BufferedReader buffer = new BufferedReader(fuente);
+            PrintWriter fichero_tokens = new PrintWriter("fichero_tokens");
+            analizador_lexico PDL = new analizador_lexico(fichero_tokens);
+            PDL.analizar(buffer);
+
         } catch (Exception e) {
             System.out.println("Error al abrir el archivo");
         }
