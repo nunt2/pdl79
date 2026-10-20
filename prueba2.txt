@@ -1,0 +1,25 @@
+let a int  ;
+let  b  int    ;
+let bbb boolean ;
+a = 3;
+b=a					    		 	 	 	 	 	 	 	 	 	 	 	 	 	 	 																;
+let rrr float;
+let ccc float;	let
+		c
+			boolean
+					;
+c = ccc > rrr;
+if (c) bbb = bbb ||c;
+
+let  aaaa int;
+let ssss string;
+let bbbb boolean ;
+
+
+aaaa =  55 ; 
+
+
+let  var_iable  int ;a = a - b;
+echo a ;
+echo b;
+echo ccc;
