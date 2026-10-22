@@ -11,6 +11,7 @@ public class analizador_lexico {
     public static final int MAX_ENTERO = 32767;
     static final int MAX_CADENA = 64;
     private final PrintWriter ficheroTokens;
+    private final PrintWriter fichero_ts;
     public static ArrayList<String> palabras_reservadas = new ArrayList<String>();
     public static ArrayList<Token> lista_tokens = new ArrayList<Token>();
     public static ArrayList<String> tabla_simbolos = new ArrayList<String>();
@@ -18,8 +19,9 @@ public class analizador_lexico {
     static int cont_ts;
     public static ArrayList<String> errores = new ArrayList<String>();
 
-    public analizador_lexico(PrintWriter ficheroTokens) {
+    public analizador_lexico(PrintWriter ficheroTokens, PrintWriter fichero_ts) {
         this.ficheroTokens = ficheroTokens;
+        this.fichero_ts = fichero_ts;
         cont_ts = 0;
         //Añadimos las palabras reservadas a la lista
         palabras_reservadas.add("boolean");
@@ -46,6 +48,10 @@ public class analizador_lexico {
             token = it.next();
             ficheroTokens.println("< " + token.codigo + " , " + (token.atributo == null || token.atributo.equals("-") ? "-" : token.atributo) + " >");
         }
+    }
+
+    private void genTS() {
+
     }
 
     private static boolean esLetra(char c) {
@@ -358,7 +364,8 @@ public class analizador_lexico {
             FileReader fuente = new FileReader(archivo);
             BufferedReader buffer = new BufferedReader(fuente);
             PrintWriter fichero_tokens = new PrintWriter("fichero_tokens.txt");
-            analizador_lexico PDL = new analizador_lexico(fichero_tokens);
+            PrintWriter fichero_ts = new PrintWriter("fichero_ts.txt");
+            analizador_lexico PDL = new analizador_lexico(fichero_tokens, fichero_ts);
             PDL.analizar(buffer);
             /*Esto es un bucle para ver la lista de tokens que se crea, porque no se imprime nada en el archivo fichero_tokens
             Iterator<Token> it = PDL.lista_tokens.iterator();
@@ -368,6 +375,8 @@ public class analizador_lexico {
             }
              */
             PDL.genToken();
+            PDL.genTS();
+            fichero_ts.close();
             fichero_tokens.close();
             buffer.close();
             for (String e : errores) {
