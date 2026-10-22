@@ -53,9 +53,11 @@ public class analizador_lexico {
     private void genTS() {
         Iterator<String> it = tabla_simbolos.iterator();
         String palabra;
+        fichero_ts.println("Tabla #1 :");
+        fichero_ts.println();
         while (it.hasNext()) {
             palabra = it.next();
-            fichero_ts.println();
+            fichero_ts.println("* LEXEMA : '" + palabra + "'");
         }
     }
 
