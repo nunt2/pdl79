@@ -13,11 +13,14 @@ public class analizador_lexico {
     private final PrintWriter ficheroTokens;
     public static ArrayList<String> palabras_reservadas = new ArrayList<String>();
     public static ArrayList<Token> lista_tokens = new ArrayList<Token>();
+    public static ArrayList<String> tabla_simbolos = new ArrayList<String>();
     static int linea = 1;
+    static int cont_ts;
     public static ArrayList<String> errores = new ArrayList<String>();
 
     public analizador_lexico(PrintWriter ficheroTokens) {
         this.ficheroTokens = ficheroTokens;
+        cont_ts = 0;
         //Añadimos las palabras reservadas a la lista
         palabras_reservadas.add("boolean");
         palabras_reservadas.add("echo");
@@ -296,7 +299,13 @@ public class analizador_lexico {
                             if (palabras_reservadas.contains(lexema)) {
                                 lista_tokens.addLast(new Token(lexema.toUpperCase(), null));
                             } else {
-                                lista_tokens.addLast(new Token("ID", lexema));
+                                if (tabla_simbolos.contains(lexema)) {
+                                    lista_tokens.addLast(new Token("ID", "" + tabla_simbolos.indexOf(lexema)));
+                                } else {
+                                    lista_tokens.addLast(new Token("ID", "" + cont_ts));
+                                    tabla_simbolos.addLast(lexema);
+                                    cont_ts++;
+                                }
                             }
                         } else if (esDigito(caracter)) {
                             int numero = 0;
