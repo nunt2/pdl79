@@ -51,7 +51,12 @@ public class analizador_lexico {
     }
 
     private void genTS() {
-
+        Iterator<String> it = tabla_simbolos.iterator();
+        String palabra;
+        while (it.hasNext()) {
+            palabra = it.next();
+            fichero_ts.println();
+        }
     }
 
     private static boolean esLetra(char c) {
