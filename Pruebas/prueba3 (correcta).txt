@@ -1,0 +1,11 @@
+/* Prueba 13: casos limite
+   comentario de varias lineas con * y ** dentro **/
+let Let int;let LET_2 int;let _x1 float;
+Let=0;LET_2=007;_x1=0.0;
+let cad string;
+cad='';
+cad='/* esto no es un comentario */ @#$ ñ';
+cad='abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcd';
+if(Let<LET_2)LET_2*=2;
+_x1=_x1+10.25-1.5;
+echo(TRUE);

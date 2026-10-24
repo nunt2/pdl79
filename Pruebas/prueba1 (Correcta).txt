@@ -1,0 +1,16 @@
+/* Prueba 11: true, false, while y operadores */
+let activo boolean;
+let pasos int;
+let total float;
+let msg string;
+activo = true;
+pasos = 32767;
+total = 0.5;
+msg = 'fin del bucle';
+while (activo && pasos > 0)
+{
+	pasos = pasos - 1;
+	pasos *= 1;
+	if (pasos < 10) activo = false;
+}
+echo msg;

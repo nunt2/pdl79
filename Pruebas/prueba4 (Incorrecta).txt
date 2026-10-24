@@ -1,0 +1,6 @@
+/* Prueba 14: entero fuera de rango */
+let a int;
+let b int;
+a = 32767;
+b = 32768;
+echo a;

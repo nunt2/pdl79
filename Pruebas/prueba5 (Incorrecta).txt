@@ -1,0 +1,5 @@
+let a int;
+let b int;
+prompt a;
+prompt b;
+if (a != b) echo 'distintos';

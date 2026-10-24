@@ -1,0 +1,22 @@
+function void saludar(void)
+{
+	echo('hola');
+	return;
+}
+
+function int suma(int x, int y)
+{
+	return x + y;
+}
+
+function boolean alguno(boolean p, boolean q)
+{
+	return p || q || false;
+}
+
+let int resultado;
+let boolean ok;
+prompt resultado;
+resultado = suma(resultado, 5);
+ok = alguno(true, false);
+saludar();
