@@ -370,6 +370,7 @@ public class analizador_lexico {
         Scanner escan = new Scanner(System.in);
         String nombre = escan.nextLine();
         File archivo = new File(nombre);
+        escan.close();
         try {
             FileReader fuente = new FileReader(archivo);
             BufferedReader buffer = new BufferedReader(fuente);
@@ -389,7 +390,6 @@ public class analizador_lexico {
             fichero_ts.close();
             fichero_tokens.close();
             buffer.close();
-            escan.close();
             for (String e : errores) {
                 System.err.println(e);
             }
