@@ -1,4 +1,4 @@
-/* Prueba 13: casos limite
+/* Prueba 3: casos limite
    comentario de varias lineas con * y ** dentro **/
 let Let int;let LET_2 int;let _x1 float;
 Let=0;LET_2=007;_x1=0.0;

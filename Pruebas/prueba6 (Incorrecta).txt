@@ -1,3 +1,4 @@
+/*Prueba 6*/
 let texto string;
 texto = 'ok';
 texto = 'abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcde';

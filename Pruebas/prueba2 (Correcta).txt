@@ -1,3 +1,4 @@
+/*Prueba 2*/
 function void saludar(void)
 {
 	echo('hola');

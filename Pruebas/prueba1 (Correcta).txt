@@ -1,4 +1,4 @@
-/* Prueba 11: true, false, while y operadores */
+/* Prueba 1: true, false, while y operadores */
 let activo boolean;
 let pasos int;
 let total float;

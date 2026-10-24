@@ -1,4 +1,4 @@
-/* Prueba 14: entero fuera de rango */
+/* Prueba 4: entero fuera de rango */
 let a int;
 let b int;
 a = 32767;
