@@ -359,7 +359,7 @@ public class analizador_lexico {
             }
 
         } catch (Token.ErrorLexico e) {
-            errores.add("Error léxico " + e.codigo + " (línea " + e.linea + "): " + e.getMessage());
+            errores.addLast("Error léxico " + e.codigo + " (línea " + e.linea + "): " + e.getMessage());
         } catch (java.io.IOException e) {
             System.out.println("Error al leer el archivo: " + e.getMessage());
         }
@@ -391,11 +391,11 @@ public class analizador_lexico {
             fichero_tokens.close();
             buffer.close();
             for (String e : errores) {
-                System.err.println(e);
+                System.out.println(e);
             }
 
         } catch (Exception e) {
-            System.out.println("Error al abrir el archivo");
+            System.err.println("Error al abrir el archivo");
         }
     }
 }
