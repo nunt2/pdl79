@@ -119,247 +119,248 @@ public class analizador_lexico {
             int lectura = buffer.read();
             char caracter;
             while (lectura >= 0) {
-                String codigo = "";
-                caracter = (char) lectura;
-                switch (caracter) {
-                    case '/':
-                        lectura = buffer.read();
-                        caracter = (char) lectura;
-                        if (caracter == '*') {
-                            int lineaComentario = linea;
-                            boolean cerrado = false;
+                try {
+                    String codigo = "";
+                    caracter = (char) lectura;
+                    switch (caracter) {
+                        case '/':
                             lectura = buffer.read();
                             caracter = (char) lectura;
-                            while (!cerrado) {
-                                if (lectura < 0) {
-                                    //es error,porque no han cerrado bien el comentario
-                                    error(9, lineaComentario, "Comentario sin cerrar");
-                                }
-                                if (caracter == '\n') {
-                                    linea++;
-                                }
-                                if (caracter == '*') {
-                                    lectura = buffer.read();
-                                    caracter = (char) lectura;
-                                    if (caracter == '/') {
-                                        cerrado = true;
+                            if (caracter == '*') {
+                                int lineaComentario = linea;
+                                boolean cerrado = false;
+                                lectura = buffer.read();
+                                caracter = (char) lectura;
+                                while (!cerrado) {
+                                    if (lectura < 0) {
+                                        //es error,porque no han cerrado bien el comentario
+                                        error(9, lineaComentario, "Comentario sin cerrar");
                                     }
-                                    //si no es /,vuelve a mirar por si es otro *,un salto de línea o el final
-                                } else {
-                                    lectura = buffer.read();
-                                    caracter = (char) lectura;
+                                    if (caracter == '\n') {
+                                        linea++;
+                                    }
+                                    if (caracter == '*') {
+                                        lectura = buffer.read();
+                                        caracter = (char) lectura;
+                                        if (caracter == '/') {
+                                            cerrado = true;
+                                        }
+                                        //si no es /,vuelve a mirar por si es otro *,un salto de línea o el final
+                                    } else {
+                                        lectura = buffer.read();
+                                        caracter = (char) lectura;
+                                    }
                                 }
+                                //si es / no hace nada,porque es un comentario,así que pasa al siguinete
+                                lectura = buffer.read();
+
+                            } else {
+                                error(8, linea, "Se esperaba un '*' después del '/'");
                             }
-                            //si es / no hace nada,porque es un comentario,así que pasa al siguinete
+                            break;
+                        case '*':
+                            codigo = codigo + caracter;
                             lectura = buffer.read();
+                            caracter = (char) lectura;
+                            if (caracter == '=') {
+                                codigo = codigo + caracter;
+                                lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
+                            } else {
+                                error(4, linea, "Se esperaba un '=' después del '*'");
+                            }
+                            lectura = buffer.read();
+                            break;
 
-                        } else {
-                            error(8, linea, "Se esperaba un '*' después del '/'");
-                        }
-                        break;
-                    case '*':
-                        codigo = codigo + caracter;
-                        lectura = buffer.read();
-                        caracter = (char) lectura;
-                        if (caracter == '=') {
+                        case '|':
+                            codigo = codigo + caracter;
+                            lectura = buffer.read();
+                            caracter = (char) lectura;
+                            if (caracter == '|') {
+                                codigo = codigo + caracter;
+                                lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
+                            } else {
+                                error(5, linea, "Se esperaba un '|' después del '|'");
+                            }
+                            lectura = buffer.read();
+                            break;
+
+                        case '&':
+                            codigo = codigo + caracter;
+                            lectura = buffer.read();
+                            caracter = (char) lectura;
+                            if (caracter == '&') {
+                                codigo = codigo + caracter;
+                                lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
+                            } else {
+                                error(5, linea, "Se esperaba un '&' después del '&'");
+                            }
+                            lectura = buffer.read();
+                            break;
+
+                        case '=':
                             codigo = codigo + caracter;
                             lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
-                        } else {
-                            error(4, linea, "Se esperaba un '=' después del '*'");
-                        }
-                        lectura = buffer.read();
-                        break;
+                            lectura = buffer.read();
+                            break;
 
-                    case '|':
-                        codigo = codigo + caracter;
-                        lectura = buffer.read();
-                        caracter = (char) lectura;
-                        if (caracter == '|') {
+                        case ',':
                             codigo = codigo + caracter;
                             lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
-                        } else {
-                            error(5, linea, "Se esperaba un '|' después del '|'");
-                        }
-                        lectura = buffer.read();
-                        break;
+                            lectura = buffer.read();
+                            break;
 
-                    case '&':
-                        codigo = codigo + caracter;
-                        lectura = buffer.read();
-                        caracter = (char) lectura;
-                        if (caracter == '&') {
+                        case ';':
                             codigo = codigo + caracter;
                             lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
-                        } else {
-                            error(5, linea, "Se esperaba un '&' después del '&'");
-                        }
-                        lectura = buffer.read();
-                        break;
+                            lectura = buffer.read();
+                            break;
 
-                    case '=':
-                        codigo = codigo + caracter;
-                        lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
-                        lectura = buffer.read();
-                        break;
+                        case '+':
+                            codigo = codigo + caracter;
+                            lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
+                            lectura = buffer.read();
+                            break;
 
-                    case ',':
-                        codigo = codigo + caracter;
-                        lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
-                        lectura = buffer.read();
-                        break;
+                        case '-':
+                            codigo = codigo + caracter;
+                            lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
+                            lectura = buffer.read();
+                            break;
 
-                    case ';':
-                        codigo = codigo + caracter;
-                        lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
-                        lectura = buffer.read();
-                        break;
+                        case '(':
+                            codigo = codigo + caracter;
+                            lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
+                            lectura = buffer.read();
+                            break;
 
-                    case '+':
-                        codigo = codigo + caracter;
-                        lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
-                        lectura = buffer.read();
-                        break;
+                        case ')':
+                            codigo = codigo + caracter;
+                            lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
+                            lectura = buffer.read();
+                            break;
 
-                    case '-':
-                        codigo = codigo + caracter;
-                        lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
-                        lectura = buffer.read();
-                        break;
+                        case '{':
+                            codigo = codigo + caracter;
+                            lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
+                            lectura = buffer.read();
+                            break;
 
-                    case '(':
-                        codigo = codigo + caracter;
-                        lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
-                        lectura = buffer.read();
-                        break;
+                        case '}':
+                            codigo = codigo + caracter;
+                            lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
+                            lectura = buffer.read();
+                            break;
 
-                    case ')':
-                        codigo = codigo + caracter;
-                        lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
-                        lectura = buffer.read();
-                        break;
+                        case '<':
+                            codigo = codigo + caracter;
+                            lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
+                            lectura = buffer.read();
+                            break;
 
-                    case '{':
-                        codigo = codigo + caracter;
-                        lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
-                        lectura = buffer.read();
-                        break;
+                        case '>':
+                            codigo = codigo + caracter;
+                            lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
+                            lectura = buffer.read();
+                            break;
 
-                    case '}':
-                        codigo = codigo + caracter;
-                        lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
-                        lectura = buffer.read();
-                        break;
-
-                    case '<':
-                        codigo = codigo + caracter;
-                        lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
-                        lectura = buffer.read();
-                        break;
-
-                    case '>':
-                        codigo = codigo + caracter;
-                        lista_tokens.addLast(new Token(nombreToken(codigo), "-"));
-                        lectura = buffer.read();
-                        break;
-
-                    //Delimitadores (Del)
-                    case ' ':
-                    case '\n':
-                    case '\r':
-                    case '\t':
-                        if (caracter == '\n') {
-                            linea++;
-                        }
-                        lectura = buffer.read();
-                        break;
-
-                    //Cadenas: lo identifica entre comillas simples,y en el fichero de tokens lo escribe con comillas dobles 
-                    case '\'': {
-                        int lineaCadena = linea;
-                        String cadena = "";
-                        int cont = 0;
-                        lectura = buffer.read();
-                        caracter = (char) lectura;
-                        while (lectura >= 0 && caracter != '\'') {
+                        //Delimitadores (Del)
+                        case ' ':
+                        case '\n':
+                        case '\r':
+                        case '\t':
                             if (caracter == '\n') {
                                 linea++;
                             }
-                            cadena = cadena + caracter;
-                            cont++;
+                            lectura = buffer.read();
+                            break;
+
+                        //Cadenas: lo identifica entre comillas simples,y en el fichero de tokens lo escribe con comillas dobles 
+                        case '\'': {
+                            int lineaCadena = linea;
+                            String cadena = "";
+                            int cont = 0;
                             lectura = buffer.read();
                             caracter = (char) lectura;
-                        }
-                        if (lectura < 0) {
-                            error(3, lineaCadena, "Cadena sin cerrar");
-                        }
-                        if (cont > MAX_CADENA) {
+                            while (lectura >= 0 && caracter != '\'') {
+                                if (caracter == '\n') {
+                                    linea++;
+                                }
+                                cadena = cadena + caracter;
+                                cont++;
+                                lectura = buffer.read();
+                                caracter = (char) lectura;
+                            }
+                            if (lectura < 0) {
+                                error(3, lineaCadena, "Cadena sin cerrar");
+                            }
+                            if (cont > MAX_CADENA) {
+                                lectura = buffer.read();
+                                error(7, lineaCadena, "Cadena fuera de rango (máximo " + MAX_CADENA + " caracteres)");
+                            }
+                            lista_tokens.addLast(new Token("CADENA", "\"" + cadena + "\""));
                             lectura = buffer.read();
-                            error(7, lineaCadena, "Cadena fuera de rango (máximo " + MAX_CADENA + " caracteres)");
+                            break;
                         }
-                        lista_tokens.addLast(new Token("CADENA", "\"" + cadena + "\""));
-                        lectura = buffer.read();
-                        break;
-                    }
 
-                    default:
-                        if (esLetra(caracter) || caracter == '_') {
-                            String lexema = "";
-                            while (esLetra(caracter) || esDigito(caracter) || caracter == '_') {
-                                lexema = lexema + caracter;
-                                lectura = buffer.read();
-                                caracter = (char) lectura;
-                            }
-                            // Si es palabra reservada no debería lanzar error?
-                            if (palabras_reservadas.contains(lexema)) {
-                                lista_tokens.addLast(new Token(lexema.toUpperCase(), null));
-                            } else {
-                                if (tabla_simbolos.contains(lexema)) {
-                                    lista_tokens.addLast(new Token("ID", "" + tabla_simbolos.indexOf(lexema)));
-                                } else {
-                                    lista_tokens.addLast(new Token("ID", "" + cont_ts));
-                                    tabla_simbolos.addLast(lexema);
-                                    cont_ts++;
-                                }
-                            }
-                        } else if (esDigito(caracter)) {
-                            int numero = 0;
-                            String lexema = "";
-                            while (esDigito(caracter)) {
-                                if (numero <= MAX_ENTERO) {
-                                    numero = numero * 10 + (caracter - '0');
-                                }
-                                lexema = lexema + caracter;
-                                lectura = buffer.read();
-                                caracter = (char) lectura;
-                            }
-                            if (caracter == '.') {
-                                lexema = lexema + caracter;
-                                lectura = buffer.read();
-                                caracter = (char) lectura;
-                                if (!esDigito(caracter)) {
-                                    error(2, linea, "Faltan los digitos del decimal para que sea un real");
-                                }
-                                while (esDigito(caracter)) {
+                        default:
+                            if (esLetra(caracter) || caracter == '_') {
+                                String lexema = "";
+                                while (esLetra(caracter) || esDigito(caracter) || caracter == '_') {
                                     lexema = lexema + caracter;
                                     lectura = buffer.read();
                                     caracter = (char) lectura;
                                 }
-                                lista_tokens.addLast(new Token("REAL", lexema));
-                            } else {
-                                if (numero > MAX_ENTERO) {
-                                    error(6, linea, "Entero fuera de rango (máximo " + MAX_ENTERO + ")");
+                                // Si es palabra reservada no debería lanzar error?
+                                if (palabras_reservadas.contains(lexema)) {
+                                    lista_tokens.addLast(new Token(lexema.toUpperCase(), null));
+                                } else {
+                                    if (tabla_simbolos.contains(lexema)) {
+                                        lista_tokens.addLast(new Token("ID", "" + tabla_simbolos.indexOf(lexema)));
+                                    } else {
+                                        lista_tokens.addLast(new Token("ID", "" + cont_ts));
+                                        tabla_simbolos.addLast(lexema);
+                                        cont_ts++;
+                                    }
                                 }
-                                lista_tokens.addLast(new Token("ENTERO", String.valueOf(numero)));
+                            } else if (esDigito(caracter)) {
+                                int numero = 0;
+                                String lexema = "";
+                                while (esDigito(caracter)) {
+                                    if (numero <= MAX_ENTERO) {
+                                        numero = numero * 10 + (caracter - '0');
+                                    }
+                                    lexema = lexema + caracter;
+                                    lectura = buffer.read();
+                                    caracter = (char) lectura;
+                                }
+                                if (caracter == '.') {
+                                    lexema = lexema + caracter;
+                                    lectura = buffer.read();
+                                    caracter = (char) lectura;
+                                    if (!esDigito(caracter)) {
+                                        error(2, linea, "Faltan los digitos del decimal para que sea un real");
+                                    }
+                                    while (esDigito(caracter)) {
+                                        lexema = lexema + caracter;
+                                        lectura = buffer.read();
+                                        caracter = (char) lectura;
+                                    }
+                                    lista_tokens.addLast(new Token("REAL", lexema));
+                                } else {
+                                    if (numero > MAX_ENTERO) {
+                                        error(6, linea, "Entero fuera de rango (máximo " + MAX_ENTERO + ")");
+                                    }
+                                    lista_tokens.addLast(new Token("ENTERO", String.valueOf(numero)));
+                                }
+                            } else {
+                                error(1, linea, "Carácter no válido: '" + caracter + "'");
                             }
-                        } else {
-                            error(1, linea, "Carácter no válido: '" + caracter + "'");
-                        }
-                        break;
+                            break;
+                    }
+                } catch (Token.ErrorLexico e) {
+                    errores.addLast("Error léxico " + e.codigo + " (línea " + e.linea + "): " + e.getMessage());
                 }
             }
-
-        } catch (Token.ErrorLexico e) {
-            errores.addLast("Error léxico " + e.codigo + " (línea " + e.linea + "): " + e.getMessage());
         } catch (java.io.IOException e) {
             System.out.println("Error al leer el archivo: " + e.getMessage());
         }
@@ -367,6 +368,7 @@ public class analizador_lexico {
 
     public static void main(String[] args) {
         //archivo tiene que ser o la ruta del archivo a leer o el nombre
+        System.out.println("Escriba el nombre del archivo a compilar");
         Scanner escan = new Scanner(System.in);
         String nombre = escan.nextLine();
         File archivo = new File(nombre);

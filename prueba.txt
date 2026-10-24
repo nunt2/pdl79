@@ -1,4 +1,0 @@
-let a int;
-let b int;
-a = 400000;
-b = 50000;
