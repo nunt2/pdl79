@@ -5,6 +5,7 @@ import java.io.FileReader;
 import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.Scanner;
 
 public class analizador_lexico {
 
@@ -366,7 +367,9 @@ public class analizador_lexico {
 
     public static void main(String[] args) {
         //archivo tiene que ser o la ruta del archivo a leer o el nombre
-        File archivo = new File("");
+        Scanner escan = new Scanner(System.in);
+        String nombre = escan.nextLine();
+        File archivo = new File(nombre);
         try {
             FileReader fuente = new FileReader(archivo);
             BufferedReader buffer = new BufferedReader(fuente);
@@ -386,6 +389,7 @@ public class analizador_lexico {
             fichero_ts.close();
             fichero_tokens.close();
             buffer.close();
+            escan.close();
             for (String e : errores) {
                 System.err.println(e);
             }
