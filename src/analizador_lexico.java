@@ -366,7 +366,8 @@ public class analizador_lexico {
 
     public static void main(String[] args) {
         //archivo tiene que ser o la ruta del archivo a leer o el nombre
-        File archivo = new File("prueba.txt");
+        File archivo = new File("../pdl79/Pruebas");
+        File[] archivos = archivo.listFiles();
         try {
             FileReader fuente = new FileReader(archivo);
             BufferedReader buffer = new BufferedReader(fuente);
