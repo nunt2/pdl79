@@ -353,6 +353,7 @@ public class analizador_lexico {
                                     lista_tokens.addLast(new Token("ENTERO", String.valueOf(numero)));
                                 }
                             } else {
+                                lectura = buffer.read();
                                 error(1, linea, "Carácter no válido: '" + caracter + "'");
                             }
                             break;
