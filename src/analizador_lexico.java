@@ -377,8 +377,8 @@ public class analizador_lexico {
         try {
             FileReader fuente = new FileReader(archivo);
             BufferedReader buffer = new BufferedReader(fuente);
-            PrintWriter fichero_tokens = new PrintWriter("fichero_tokens.txt");
-            PrintWriter fichero_ts = new PrintWriter("fichero_ts.txt");
+            PrintWriter fichero_tokens = new PrintWriter(nombre + "_tokens.txt");
+            PrintWriter fichero_ts = new PrintWriter(nombre + "_ts.txt");
             analizador_lexico PDL = new analizador_lexico(fichero_tokens, fichero_ts);
             PDL.analizar(buffer);
             PDL.genToken();
