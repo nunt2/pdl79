@@ -1,0 +1,7 @@
+Tabla #1 :
+
+* LEXEMA : 'texto'
+* LEXEMA : 'write'
+* LEXEMA : 'msg_'
+* LEXEMA : 'pideTexto'
+* LEXEMA : 'num_real'

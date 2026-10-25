@@ -1,0 +1,19 @@
+let texto string ;
+function write void   ( msg_ string)
+{
+	echo msg_;
+}
+function pideTexto void   (void)
+{
+	echo 'Introduce un texto';
+	prompt texto;
+}
+let  num_real float;
+pideTexto();
+  write
+	(texto);
+prompt num_real;
+echo num_real;
+
+
+
