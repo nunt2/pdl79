@@ -1,0 +1,11 @@
+Tabla #1 :
+
+* LEXEMA : 'saludar'
+* LEXEMA : 'suma'
+* LEXEMA : 'x'
+* LEXEMA : 'y'
+* LEXEMA : 'alguno'
+* LEXEMA : 'p'
+* LEXEMA : 'q'
+* LEXEMA : 'resultado'
+* LEXEMA : 'ok'

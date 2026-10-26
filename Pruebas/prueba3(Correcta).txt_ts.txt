@@ -1,0 +1,7 @@
+Tabla #1 :
+
+* LEXEMA : 'Let'
+* LEXEMA : 'LET_2'
+* LEXEMA : '_x1'
+* LEXEMA : 'cad'
+* LEXEMA : 'TRUE'

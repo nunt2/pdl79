@@ -1,0 +1,6 @@
+Tabla #1 :
+
+* LEXEMA : 'activo'
+* LEXEMA : 'pasos'
+* LEXEMA : 'total'
+* LEXEMA : 'msg'
