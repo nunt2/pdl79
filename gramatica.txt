@@ -1,0 +1,57 @@
+Terminales = { del  dig _ letra ' * & | / = , ; + - < > ( ) llavea llavec . c } //// llavea = { y llavec = } porque si no lo reconoce mal el corrector
+NoTerminales = { S A B C D E F G H I J K }
+Axioma = S
+Producciones = {
+    S -> delS
+    S -> digA
+    S -> _B
+    S -> letraB
+    S -> 'E
+    S -> *F
+    S -> &G
+    S -> |H
+    S -> /I
+    S -> =
+    S -> ,
+    S -> ;
+    S -> +
+    S -> -
+    S -> <
+    S -> >
+    S -> (
+    S -> )
+    S -> llavea
+    S -> llavec
+
+    A -> digA
+    A -> .C
+    A -> λ
+
+    B -> letraB
+    B -> digB
+    B -> _B
+    B -> λ
+
+    C -> digD
+
+    D -> digD
+    D -> λ
+
+    E -> cE
+    E -> '
+
+    F -> =
+
+    G -> &
+
+    H -> |
+
+    I -> *J
+
+    J -> *K
+    J -> cJ
+
+    K -> /S
+    K -> *K
+    K -> cJ
+}
