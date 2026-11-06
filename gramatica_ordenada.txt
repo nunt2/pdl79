@@ -13,7 +13,7 @@ Producciones = {
 
     C -> ID = E;
     C -> ID(L);
-    C -> ECHO E:
+    C -> ECHO E;
     C -> PROMPT ID;
     C -> RETURN N;
 
