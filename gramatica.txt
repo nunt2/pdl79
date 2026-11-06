@@ -1,57 +1,74 @@
-Terminales = { del  dig _ letra ' * & | / = , ; + - < > ( ) llavea llavec . c } //// llavea = { y llavec = } porque si no lo reconoce mal el corrector
-NoTerminales = { S A B C D E F G H I J K }
 Axioma = S
+NoTerminales = { S B F E N C T H P L X Q R U V D J A K }
+Terminales = { FUNCTION ID INT ENTERO FLOAT REAL BOOLEAN STRING CADENA VOID ECHO IF WHILE LET PROMPT RETURN PCOMA COMA PARA PARC LLAVEA LLAVEC ASIG ASIGM SUMA RESTA OR AND MENOR MAYOR TRUE FALSE }
 Producciones = {
-    S -> delS
-    S -> digA
-    S -> _B
-    S -> letraB
-    S -> 'E
-    S -> *F
-    S -> &G
-    S -> |H
-    S -> /I
-    S -> =
-    S -> ,
-    S -> ;
-    S -> +
-    S -> -
-    S -> <
-    S -> >
-    S -> (
-    S -> )
-    S -> llavea
-    S -> llavec
+S -> B S
+S -> F S
+S -> lambda
 
-    A -> digA
-    A -> .C
-    A -> λ
+B -> IF PARA E PARC N
+B -> WHILE PARA E PARC LLAVEA C LLAVEC
+B -> LET ID T PCOMA
+B -> N
 
-    B -> letraB
-    B -> digB
-    B -> _B
-    B -> λ
+F -> FUNCTION ID H PARA P PARC LLAVEA C LLAVEC
 
-    C -> digD
+H -> T
+H -> VOID
 
-    D -> digD
-    D -> λ
+T -> INT
+T -> FLOAT
+T -> BOOLEAN
+T -> STRING
 
-    E -> cE
-    E -> '
+N -> ID ASIG E PCOMA
+N -> ID PARA L PARC PCOMA
+N -> ECHO E PCOMA
+N -> PROMPT ID PCOMA
+N -> RETURN X PCOMA
 
-    F -> =
+L -> E Q
+L -> lambda 
 
-    G -> &
+Q -> COMA E Q
+Q -> lambda
 
-    H -> |
+X -> E
+X -> lambda
 
-    I -> *J
+E -> E OR R
+E -> R
 
-    J -> *K
-    J -> cJ
+R -> R AND U
+R -> U
 
-    K -> /S
-    K -> *K
-    K -> cJ
+U -> U MENOR V
+U -> V
+
+V -> V MAYOR D
+V -> D
+
+D -> D SUMA J
+D -> J
+
+J -> J RESTA A
+J -> A
+
+A -> ID
+A -> PARA E PARC
+A -> ID PARA L PARC
+A -> CADENA
+A -> ENTERO
+A -> REAL
+A -> TRUE
+A -> FALSE
+
+P -> ID T K 
+P -> VOID
+
+K -> COMA ID T K
+K -> lambda 
+
+C -> B C
+C -> lambda 
 }
