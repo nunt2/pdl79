@@ -1,5 +1,5 @@
 Axioma = S
-NoTerminales = { S A B C D E F G H I J K L M N O P Q T}
+NoTerminales = { S A B C D E F G H I J K L M N O P Q R T U}
 Terminales = { FUNCTION ID INT ENTERO FLOAT REAL BOOLEAN STRING CADENA VOID ECHO IF WHILE LET PROMPT RETURN ; , ( ) { } = *= + - || && < > TRUE FALSE }
 Producciones = {
     S -> B S
@@ -11,41 +11,58 @@ Producciones = {
     B -> LET ID T;
     B -> C
 
-    C -> ID = E;
-    C -> ID(L);
+    C -> ID R ;
     C -> ECHO E;
     C -> PROMPT ID;
     C -> RETURN N;
 
+    R -> = E
+    R -> (L)
+    R -> *= E
+
     D -> B D
     D -> lambda
 
-    E -> E || G
-    E -> G
+    E -> G E1
+    
+    E1 -> || G E1
+    E1 -> lambda
 
-    G -> G && H
-    G -> H
+    G -> H G1
 
-    H -> H < I
-    H -> I
+    G1 -> && H G1
+    G1 -> lambda
 
-    I -> I > J
-    I -> J
+    H -> I H1
 
-    J -> J + K
-    J -> K
+    H1 -> < I H1
+    H1 -> lambda
 
-    K -> K - A
-    K -> A
+    I -> J I1
 
-    A -> ID
+    I1 -> > J I1
+    I1 -> lambda
+
+    J -> K J1
+
+    J1 -> + K J1
+    J1 -> lambda
+
+    K -> A K1
+
+    K1 -> - A K1
+    K1 -> lambda
+
+    A -> ID U
     A -> (E)
-    A -> ID(L)
     A -> CADENA
     A -> ENTERO
     A -> REAL
     A -> TRUE
     A -> FALSE
+
+    U -> (L)
+    U -> lambda
 
     L -> E M
     L -> lambda 
