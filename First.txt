@@ -1,0 +1,45 @@
+S -> lambda, First(B), FUNCTION
+
+B -> IF, WHILE, LET, ID, ECHO, PROMPT, RETURN
+
+C -> ID, ECHO, PROMPT, RETURN
+
+R -> =, (, *=
+
+D -> lambda, First(B)
+
+E -> first(G)
+
+E1 -> lambda, ||
+
+G -> First(H)
+
+G1 -> &&, lambda
+
+H -> First(J)
+
+H1 -> <, >, lambda
+
+J -> First(A)
+
+J1 -> + - lambda
+
+A -> ID, (, CADENA, ENTERO, REAL, TRUE, FALSE
+
+U -> (, lambda
+
+L -> First(E), lambda
+
+M -> , lambda
+
+N -> First(E), lambda
+
+F -> FUNCTION
+
+O -> VOID, First(T)
+
+P -> ID, VOID
+
+Q -> , lambda
+
+T -> INT, FLOAT, BOOLEAN, STRING
