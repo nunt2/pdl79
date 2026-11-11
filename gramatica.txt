@@ -18,7 +18,7 @@ Producciones = {
 
     R -> = E
     R -> ( L )
-    R -> =* E
+    R -> *= E
 
     D -> B D
     D -> lambda
