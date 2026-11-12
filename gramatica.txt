@@ -1,10 +1,10 @@
 Axioma = S
 NoTerminales = { S A B C D E F G H J L M N O P Q R T U E1 G1 H1 J1 }
-Terminales = { FUNCTION ID INT ENTERO FLOAT REAL BOOLEAN STRING CADENA VOID ECHO IF WHILE LET PROMPT RETURN ; , ( ) { } = *= + - || && < > TRUE FALSE }
+Terminales = { FUNCTION ID INT ENTERO FLOAT REAL BOOLEAN STRING CADENA VOID ECHO IF WHILE LET PROMPT RETURN ; , ( ) { } = *= + - || && < > TRUE FALSE Lambda }
 Producciones = {
     S -> B S                    //// 1
     S -> F S                    //// 2
-    S -> lambda                 //// 3
+    S -> Lambda                 //// 3
 
     B -> IF ( E ) C             //// 4
     B -> WHILE ( E ) { D }      //// 5
@@ -21,29 +21,29 @@ Producciones = {
     R -> *= E                   //// 14
 
     D -> B D                    //// 15
-    D -> lambda                 //// 16
+    D -> Lambda                 //// 16
 
     E -> G E1                   //// 17
     
     E1 -> || G E1               //// 18
-    E1 -> lambda                //// 19
+    E1 -> Lambda                //// 19
 
     G -> H G1                   //// 20
 
     G1 -> && H G1               //// 21
-    G1 -> lambda                //// 22
+    G1 -> Lambda                //// 22
 
     H -> J H1                   //// 23
 
     H1 -> < J H1                //// 24
     H1 -> > J H1                //// 25
-    H1 -> lambda                //// 26
+    H1 -> Lambda                //// 26
 
     J -> A J1                   //// 27
 
     J1 -> + A J1                //// 28
     J1 -> - A J1                //// 29
-    J1 -> lambda                //// 30
+    J1 -> Lambda                //// 30
 
     A -> ID U                   //// 31
     A -> ( E )                  //// 32
@@ -54,16 +54,16 @@ Producciones = {
     A -> FALSE                  //// 37
 
     U -> ( L )                  //// 38
-    U -> lambda                 //// 39
+    U -> Lambda                 //// 39
 
     L -> E M                    //// 40
-    L -> lambda                 //// 41
+    L -> Lambda                 //// 41
 
     M -> , E M                  //// 42
-    M -> lambda                 //// 43
+    M -> Lambda                 //// 43
 
     N -> E                      //// 44
-    N -> lambda                 //// 45
+    N -> Lambda                 //// 45
 
     F -> FUNCTION ID O ( P ) { D }  //// 46
     
@@ -74,7 +74,7 @@ Producciones = {
     P -> VOID                   //// 50
 
     Q -> , ID T Q               //// 51
-    Q -> lambda                 //// 52
+    Q -> Lambda                 //// 52
 
     T -> INT                    //// 53
     T -> FLOAT                  //// 54

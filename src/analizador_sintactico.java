@@ -79,7 +79,7 @@ public class analizador_sintactico {
 
     private final PrintWriter ficheroParse;
 
-    String parse = "descendente ";
+    String parse = "Descendente ";
 
     public static final int[][] tabla = new int[23][33];
 
