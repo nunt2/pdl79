@@ -42,6 +42,6 @@ import java.util.Scanner;
             lect_tok.close();
 
         } catch (Exception e) {
-            System.err.println("Error al abrir el archivo");
+            System.err.println("Error al abrir el archivo" + e.getMessage());
         }
     }
