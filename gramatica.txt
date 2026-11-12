@@ -2,82 +2,82 @@ Axioma = S
 NoTerminales = { S A B C D E F G H J L M N O P Q R T U E1 G1 H1 J1 }
 Terminales = { FUNCTION ID INT ENTERO FLOAT REAL BOOLEAN STRING CADENA VOID ECHO IF WHILE LET PROMPT RETURN ; , ( ) { } = *= + - || && < > TRUE FALSE }
 Producciones = {
-    S -> B S
-    S -> F S
-    S -> lambda
+    S -> B S                    //// 1
+    S -> F S                    //// 2
+    S -> lambda                 //// 3
 
-    B -> IF ( E ) C
-    B -> WHILE ( E ) { D } 
-    B -> LET ID T ;
-    B -> C
+    B -> IF ( E ) C             //// 4
+    B -> WHILE ( E ) { D }      //// 5
+    B -> LET ID T ;             //// 6
+    B -> C                      //// 7
 
-    C -> ID R ;
-    C -> ECHO E ;
-    C -> PROMPT ID ;
-    C -> RETURN N ;
+    C -> ID R ;                 //// 8
+    C -> ECHO E ;               //// 9
+    C -> PROMPT ID ;            //// 10
+    C -> RETURN N ;             //// 11
 
-    R -> = E
-    R -> ( L )
-    R -> *= E
+    R -> = E                    //// 12
+    R -> ( L )                  //// 13
+    R -> *= E                   //// 14
 
-    D -> B D
-    D -> lambda
+    D -> B D                    //// 15
+    D -> lambda                 //// 16
 
-    E -> G E1
+    E -> G E1                   //// 17
     
-    E1 -> || G E1
-    E1 -> lambda
+    E1 -> || G E1               //// 18
+    E1 -> lambda                //// 19
 
-    G -> H G1
+    G -> H G1                   //// 20
 
-    G1 -> && H G1
-    G1 -> lambda
+    G1 -> && H G1               //// 21
+    G1 -> lambda                //// 22
 
-    H -> J H1
+    H -> J H1                   //// 23
 
-    H1 -> < J H1
-    H1 -> > J H1
-    H1 -> lambda
+    H1 -> < J H1                //// 24
+    H1 -> > J H1                //// 25
+    H1 -> lambda                //// 26
 
-    J -> A J1
+    J -> A J1                   //// 27
 
-    J1 -> + A J1
-    J1 -> - A J1
-    J1 -> lambda
+    J1 -> + A J1                //// 28
+    J1 -> - A J1                //// 29
+    J1 -> lambda                //// 30
 
-    A -> ID U
-    A -> ( E )
-    A -> CADENA
-    A -> ENTERO
-    A -> REAL
-    A -> TRUE
-    A -> FALSE
+    A -> ID U                   //// 31
+    A -> ( E )                  //// 32
+    A -> CADENA                 //// 33
+    A -> ENTERO                 //// 34
+    A -> REAL                   //// 35
+    A -> TRUE                   //// 36
+    A -> FALSE                  //// 37
 
-    U -> ( L )
-    U -> lambda
+    U -> ( L )                  //// 38
+    U -> lambda                 //// 39
 
-    L -> E M
-    L -> lambda 
+    L -> E M                    //// 40
+    L -> lambda                 //// 41
 
-    M -> , E M
-    M -> lambda
+    M -> , E M                  //// 42
+    M -> lambda                 //// 43
 
-    N -> E
-    N -> lambda
+    N -> E                      //// 44
+    N -> lambda                 //// 45
 
-    F -> FUNCTION ID O ( P ) { D }
+    F -> FUNCTION ID O ( P ) { D }  //// 46
     
-    O -> T
-    O -> VOID
+    O -> T                      //// 47
+    O -> VOID                   //// 48
 
-    P -> ID T Q 
-    P -> VOID
+    P -> ID T Q                 //// 49
+    P -> VOID                   //// 50
 
-    Q -> , ID T Q
-    Q -> lambda 
+    Q -> , ID T Q               //// 51
+    Q -> lambda                 //// 52
 
-    T -> INT
-    T -> FLOAT
-    T -> BOOLEAN
-    T -> STRING
+    T -> INT                    //// 53
+    T -> FLOAT                  //// 54
+    T -> BOOLEAN                //// 55
+    T -> STRING                 //// 56
 }

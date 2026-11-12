@@ -42,7 +42,7 @@ public class analizador_lexico {
         //No se si hay mas palabras reservadas, habría que repasarlas
     }
 
-    private void genToken() {
+    public void genToken() {
         Iterator<Token> it = lista_tokens.iterator();
         Token token;
         while (it.hasNext()) {
@@ -51,7 +51,7 @@ public class analizador_lexico {
         }
     }
 
-    private void genTS() {
+    public void genTS() {
         Iterator<String> it = tabla_simbolos.iterator();
         String palabra;
         fichero_ts.println("Tabla #1 :");
@@ -364,34 +364,6 @@ public class analizador_lexico {
             }
         } catch (java.io.IOException e) {
             System.out.println("Error al leer el archivo: " + e.getMessage());
-        }
-    }
-
-    public static void main(String[] args) {
-        //archivo tiene que ser o la ruta del archivo a leer o el nombre
-        System.out.println("Escriba el nombre del archivo a compilar");
-        Scanner escan = new Scanner(System.in);
-        String nombre = escan.nextLine();
-        File archivo = new File(nombre);
-        escan.close();
-        try {
-            FileReader fuente = new FileReader(archivo);
-            BufferedReader buffer = new BufferedReader(fuente);
-            PrintWriter fichero_tokens = new PrintWriter(nombre + "_tokens.txt");
-            PrintWriter fichero_ts = new PrintWriter(nombre + "_ts.txt");
-            analizador_lexico PDL = new analizador_lexico(fichero_tokens, fichero_ts);
-            PDL.analizar(buffer);
-            PDL.genToken();
-            PDL.genTS();
-            fichero_ts.close();
-            fichero_tokens.close();
-            buffer.close();
-            for (String e : errores) {
-                System.out.println(e);
-            }
-
-        } catch (Exception e) {
-            System.err.println("Error al abrir el archivo");
         }
     }
 }

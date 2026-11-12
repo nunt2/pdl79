@@ -1,3 +1,4 @@
+
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
@@ -7,5 +8,65 @@ import java.util.Iterator;
 import java.util.Scanner;
 
 public class analizador_sintactico {
-    
+
+    public static final int S = 0;
+    public static final int B = 1;
+    public static final int C = 2;
+    public static final int R = 3;
+    public static final int D = 4;
+    public static final int E = 5;
+    public static final int E1 = 6;
+    public static final int G = 7;
+    public static final int G1 = 8;
+    public static final int H = 9;
+    public static final int H1 = 10;
+    public static final int J = 11;
+    public static final int J1 = 12;
+    public static final int A = 13;
+    public static final int U = 14;
+    public static final int L = 15;
+    public static final int M = 16;
+    public static final int N = 17;
+    public static final int F = 18;
+    public static final int O = 19;
+    public static final int P = 20;
+    public static final int Q = 21;
+    public static final int T = 22;
+
+    public static final int FUNCTION = 0;
+    public static final int ID = 1;
+    public static final int INT = 2;
+    public static final int ENTERO = 3;
+    public static final int FLOAT = 4;
+    public static final int REAL = 5;
+    public static final int BOOLEAN = 6;
+    public static final int STRING = 7;
+    public static final int CADENA = 8;
+    public static final int VOID = 9;
+    public static final int ECHO = 10;
+    public static final int IF = 11;
+    public static final int WHILE = 12;
+    public static final int LET = 13;
+    public static final int PROMPT = 14;
+    public static final int RETURN = 15;
+    public static final int PCOMA = 16;
+    public static final int COMA = 17;
+    public static final int PARA = 18;
+    public static final int PARC = 19;
+    public static final int LLAVEA = 20;
+    public static final int LLAVEC = 21;
+    public static final int ASIG = 22;
+    public static final int ASIGM = 23;
+    public static final int SUMA = 24;
+    public static final int RESTA = 25;
+    public static final int OR = 26;
+    public static final int AND = 27;
+    public static final int MENOR = 28;
+    public static final int MAYOR = 29;
+    public static final int TRUE = 30;
+    public static final int FALSE = 31;
+    public static final int DOLAR = 32;
+
+    public static final int[][] tabla = new int[23][33];
+
 }
