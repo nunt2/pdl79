@@ -3,12 +3,16 @@ import java.io.BufferedReader;
 import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedList;
 import java.util.Stack;
 
 public class analizador_sintactico {
 
     public static ArrayList<String> terminales = new ArrayList<String>();
     public static ArrayList<String> no_terminales = new ArrayList<String>();
+
+    public static Stack<String> pila = new Stack<>();
+    public static LinkedList<String> fila = new LinkedList<String>();
 
     private final PrintWriter ficheroParse;
 
@@ -73,11 +77,24 @@ public class analizador_sintactico {
     public static final int DOLAR = 32;
 
     public static final String[][] tabla = new String[23][33];
-    public static Stack<String> pila = new Stack<>();
 
-    public analizador_sintactico(PrintWriter ficheroParse) {
+    public analizador_sintactico(PrintWriter ficheroParse, BufferedReader buffer) {
         this.ficheroParse = ficheroParse;
 
+        pila.push("$");
+        pila.push("S");
+
+        try {
+            String token = buffer.readLine();
+            while (token != null) {
+                String[] arr = token.split(" ");
+                fila.addLast(arr[1]);
+                token = buffer.readLine();
+            }
+            fila.addLast("$");
+        } catch (java.io.IOException e) {
+            System.out.println("Error al leer el archivo: " + e.getMessage());
+        }
         no_terminales.add("S");
         no_terminales.add("B");
         no_terminales.add("C");
@@ -135,9 +152,6 @@ public class analizador_sintactico {
         terminales.add("TRUE");
         terminales.add("FALSE");
 
-        pila.push("$");
-        pila.push("S");
-
         for (String[] fila : tabla) {
             Arrays.fill(fila, "error");
         }
@@ -160,8 +174,26 @@ public class analizador_sintactico {
         ficheroParse.println(parse);
     }
 
-    public void analizar(BufferedReader buffer) {
+    public void analizar() {
+        String X = pila.pop();
+        String a = fila.remove();
+        while (!"$".equals(X)) {
+            if (terminales.contains(X)) {
+                if (X.equals(a)) {
+                    X = pila.pop();
+                    a = fila.remove();
+                } else {
+                    //error
+                }
+            } else {
+                string regla = tabla[X][a];
+                if (!regla.equals("error")) {
 
+                } else {
+                    //error
+                }
+            }
+        }
     }
 
 }
