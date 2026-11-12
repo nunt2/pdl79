@@ -391,7 +391,7 @@ public class analizador_sintactico {
                     X = pila.pop();
                     a = fila.remove();
                 } else {
-                    //error
+                    return;
                 }
             } else {
                 int caso = tabla[mapa.get(X)][mapa.get(a)];
@@ -404,9 +404,9 @@ public class analizador_sintactico {
                         }
                     }
                     X = pila.pop();
-                    parse = parse + caso + "";
+                    parse = parse + caso + " ";
                 } else {
-                    //error
+                    return;
                 }
             }
         }
