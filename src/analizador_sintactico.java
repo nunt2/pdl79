@@ -5,6 +5,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.Stack;
+import java.util.Map;
+import java.util.HashMap;
 
 public class analizador_sintactico {
 
@@ -14,67 +16,11 @@ public class analizador_sintactico {
     public static Stack<String> pila = new Stack<>();
     public static LinkedList<String> fila = new LinkedList<String>();
 
+    public static HashMap<String, Integer> mapa = new HashMap<>();
+
     private final PrintWriter ficheroParse;
 
     String parse = "descendente ";
-
-    public static final int S = 0;
-    public static final int B = 1;
-    public static final int C = 2;
-    public static final int R = 3;
-    public static final int D = 4;
-    public static final int E = 5;
-    public static final int E1 = 6;
-    public static final int G = 7;
-    public static final int G1 = 8;
-    public static final int H = 9;
-    public static final int H1 = 10;
-    public static final int J = 11;
-    public static final int J1 = 12;
-    public static final int A = 13;
-    public static final int U = 14;
-    public static final int L = 15;
-    public static final int M = 16;
-    public static final int N = 17;
-    public static final int F = 18;
-    public static final int O = 19;
-    public static final int P = 20;
-    public static final int Q = 21;
-    public static final int T = 22;
-
-    public static final int FUNCTION = 0;
-    public static final int ID = 1;
-    public static final int INT = 2;
-    public static final int ENTERO = 3;
-    public static final int FLOAT = 4;
-    public static final int REAL = 5;
-    public static final int BOOLEAN = 6;
-    public static final int STRING = 7;
-    public static final int CADENA = 8;
-    public static final int VOID = 9;
-    public static final int ECHO = 10;
-    public static final int IF = 11;
-    public static final int WHILE = 12;
-    public static final int LET = 13;
-    public static final int PROMPT = 14;
-    public static final int RETURN = 15;
-    public static final int PCOMA = 16;
-    public static final int COMA = 17;
-    public static final int PARA = 18;
-    public static final int PARC = 19;
-    public static final int LLAVEA = 20;
-    public static final int LLAVEC = 21;
-    public static final int ASIG = 22;
-    public static final int ASIGM = 23;
-    public static final int SUMA = 24;
-    public static final int RESTA = 25;
-    public static final int OR = 26;
-    public static final int AND = 27;
-    public static final int MENOR = 28;
-    public static final int MAYOR = 29;
-    public static final int TRUE = 30;
-    public static final int FALSE = 31;
-    public static final int DOLAR = 32;
 
     public static final String[][] tabla = new String[23][33];
 
@@ -95,62 +41,174 @@ public class analizador_sintactico {
         } catch (java.io.IOException e) {
             System.out.println("Error al leer el archivo: " + e.getMessage());
         }
+
+        mapa.put("S", 0);
+        mapa.put("B", 1);
+        mapa.put("C", 2);
+        mapa.put("R", 3);
+        mapa.put("D", 4);
+        mapa.put("E", 5);
+        mapa.put("E1", 6);
+        mapa.put("G", 7);
+        mapa.put("G1", 8);
+        mapa.put("H", 9);
+        mapa.put("H1", 10);
+        mapa.put("J", 11);
+        mapa.put("J1", 12);
+        mapa.put("A", 13);
+        mapa.put("U", 14);
+        mapa.put("L", 15);
+        mapa.put("M", 16);
+        mapa.put("N", 17);
+        mapa.put("F", 18);
+        mapa.put("O", 19);
+        mapa.put("P", 20);
+        mapa.put("Q", 21);
+        mapa.put("T", 22);
+
+        mapa.put("FUNCTION", 0);
+        mapa.put("ID", 1);
+        mapa.put("INT", 2);
+        mapa.put("ENTERO", 3);
+        mapa.put("FLOAT", 4);
+        mapa.put("REAL", 5);
+        mapa.put("BOOLEAN", 6);
+        mapa.put("STRING", 7);
+        mapa.put("CADENA", 8);
+        mapa.put("VOID", 9);
+        mapa.put("ECHO", 10);
+        mapa.put("IF", 11);
+        mapa.put("WHILE", 12);
+        mapa.put("LET", 13);
+        mapa.put("PROMPT", 14);
+        mapa.put("RETURN", 15);
+        mapa.put(";", 16);
+        mapa.put(",", 17);
+        mapa.put("(", 18);
+        mapa.put(")", 19);
+        mapa.put("{", 20);
+        mapa.put("}", 21);
+        mapa.put("=", 22);
+        mapa.put("*=", 23);
+        mapa.put("+", 24);
+        mapa.put("-", 25);
+        mapa.put("||", 26);
+        mapa.put("&&", 27);
+        mapa.put("<", 28);
+        mapa.put(">", 29);
+        mapa.put("TRUE", 30);
+        mapa.put("FALSE", 31);
+        mapa.put("$", 32);
+
         no_terminales.add("S");
         no_terminales.add("B");
-        no_terminales.add("C");
-        no_terminales.add("R");
-        no_terminales.add("D");
-        no_terminales.add("E");
-        no_terminales.add("E1");
-        no_terminales.add("G");
-        no_terminales.add("G1");
-        no_terminales.add("H");
-        no_terminales.add("H1");
-        no_terminales.add("J");
-        no_terminales.add("J1");
-        no_terminales.add("A");
-        no_terminales.add("U");
-        no_terminales.add("L");
-        no_terminales.add("M");
-        no_terminales.add("N");
-        no_terminales.add("F");
-        no_terminales.add("O");
-        no_terminales.add("P");
-        no_terminales.add("Q");
-        no_terminales.add("T");
+        no_terminales.add(
+                "C");
+        no_terminales.add(
+                "R");
+        no_terminales.add(
+                "D");
+        no_terminales.add(
+                "E");
+        no_terminales.add(
+                "E1");
+        no_terminales.add(
+                "G");
+        no_terminales.add(
+                "G1");
+        no_terminales.add(
+                "H");
+        no_terminales.add(
+                "H1");
+        no_terminales.add(
+                "J");
+        no_terminales.add(
+                "J1");
+        no_terminales.add(
+                "A");
+        no_terminales.add(
+                "U");
+        no_terminales.add(
+                "L");
+        no_terminales.add(
+                "M");
+        no_terminales.add(
+                "N");
+        no_terminales.add(
+                "F");
+        no_terminales.add(
+                "O");
+        no_terminales.add(
+                "P");
+        no_terminales.add(
+                "Q");
+        no_terminales.add(
+                "T");
 
-        terminales.add("FUNCTION");
-        terminales.add("ID");
-        terminales.add("INT");
-        terminales.add("ENTERO");
-        terminales.add("FLOAT");
-        terminales.add("REAL");
-        terminales.add("BOOLEAN");
-        terminales.add("STRING");
-        terminales.add("CADENA");
-        terminales.add("VOID");
-        terminales.add("ECHO");
-        terminales.add("IF");
-        terminales.add("WHILE");
-        terminales.add("LET");
-        terminales.add("PROMPT");
-        terminales.add("RETURN");
-        terminales.add(";");
-        terminales.add(",");
-        terminales.add("(");
-        terminales.add(")");
-        terminales.add("{");
-        terminales.add("}");
-        terminales.add("=");
-        terminales.add("*=");
-        terminales.add("+");
-        terminales.add("-");
-        terminales.add("||");
-        terminales.add("&&");
-        terminales.add("<");
-        terminales.add(">");
-        terminales.add("TRUE");
-        terminales.add("FALSE");
+        terminales.add(
+                "FUNCTION");
+        terminales.add(
+                "ID");
+        terminales.add(
+                "INT");
+        terminales.add(
+                "ENTERO");
+        terminales.add(
+                "FLOAT");
+        terminales.add(
+                "REAL");
+        terminales.add(
+                "BOOLEAN");
+        terminales.add(
+                "STRING");
+        terminales.add(
+                "CADENA");
+        terminales.add(
+                "VOID");
+        terminales.add(
+                "ECHO");
+        terminales.add(
+                "IF");
+        terminales.add(
+                "WHILE");
+        terminales.add(
+                "LET");
+        terminales.add(
+                "PROMPT");
+        terminales.add(
+                "RETURN");
+        terminales.add(
+                ";");
+        terminales.add(
+                ",");
+        terminales.add(
+                "(");
+        terminales.add(
+                ")");
+        terminales.add(
+                "{");
+        terminales.add(
+                "}");
+        terminales.add(
+                "=");
+        terminales.add(
+                "*=");
+        terminales.add(
+                "+");
+        terminales.add(
+                "-");
+        terminales.add(
+                "||");
+        terminales.add(
+                "&&");
+        terminales.add(
+                "<");
+        terminales.add(
+                ">");
+        terminales.add(
+                "TRUE");
+        terminales.add(
+                "FALSE");
 
         for (String[] fila : tabla) {
             Arrays.fill(fila, "error");
