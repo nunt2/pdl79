@@ -382,6 +382,41 @@ public class analizador_sintactico {
         ficheroParse.println(parse);
     }
 
+    private static String simboloToken(String simbolo) {
+        switch (simbolo) {
+            case "=":
+                return "ASIG";
+            case "*=":
+                return "ASIGM";
+            case ",":
+                return "COMA";
+            case ";":
+                return "PCOMA";
+            case "+":
+                return "SUMA";
+            case "-":
+                return "RESTA";
+            case "<":
+                return "MENOR";
+            case ">":
+                return "MAYOR";
+            case "(":
+                return "PARA";
+            case ")":
+                return "PARC";
+            case "{":
+                return "LLAVEA";
+            case "}":
+                return "LLAVEC";
+            case "&&":
+                return "AND";
+            case "||":
+                return "OR";
+            default:
+                return simbolo;   //Para los ID,REAL,ENTERO o CADENA
+        }
+    }
+
     public void analizar() {
         String X = pila.pop();
         String a = fila.remove();
@@ -400,7 +435,7 @@ public class analizador_sintactico {
                     if (!produc.isEmpty()) {
                         String[] simbolos = produc.split(" ");
                         for (int i = simbolos.length - 1; i >= 0; i--) {
-                            pila.push(simbolos[i]);
+                            pila.push(simboloToken(simbolos[i]));
                         }
                     }
                     X = pila.pop();
