@@ -477,7 +477,7 @@ public class analizador_sintactico {
                     X = pila.pop();
                     parse = parse + caso + " ";
                 } else {
-                    System.out.println("Error");
+                    System.out.println("Error, caso no contemplado en gramatica");
                     return false;
                 }
             }
