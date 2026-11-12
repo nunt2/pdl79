@@ -216,8 +216,8 @@ public class analizador_sintactico {
         terminales.add("TRUE");
         terminales.add("FALSE");
 
-        for (int[] fila : tabla) {
-            Arrays.fill(fila, 0);
+        for (int[] filaTabla : tabla) {
+            Arrays.fill(filaTabla, 0);
         }
 
         tabla[mapa.get("S")][mapa.get("FUNCTION")] = 2;
