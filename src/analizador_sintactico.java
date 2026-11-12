@@ -1,13 +1,18 @@
 
 import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileReader;
 import java.io.PrintWriter;
 import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.Scanner;
+import java.util.Arrays;
+import java.util.Stack;
 
 public class analizador_sintactico {
+
+    public static ArrayList<String> terminales = new ArrayList<String>();
+    public static ArrayList<String> no_terminales = new ArrayList<String>();
+
+    private final PrintWriter ficheroParse;
+
+    String parse = "descendente ";
 
     public static final int S = 0;
     public static final int B = 1;
@@ -67,6 +72,96 @@ public class analizador_sintactico {
     public static final int FALSE = 31;
     public static final int DOLAR = 32;
 
-    public static final int[][] tabla = new int[23][33];
+    public static final String[][] tabla = new String[23][33];
+    public static Stack<String> pila = new Stack<>();
+
+    public analizador_sintactico(PrintWriter ficheroParse) {
+        this.ficheroParse = ficheroParse;
+
+        no_terminales.add("S");
+        no_terminales.add("B");
+        no_terminales.add("C");
+        no_terminales.add("R");
+        no_terminales.add("D");
+        no_terminales.add("E");
+        no_terminales.add("E1");
+        no_terminales.add("G");
+        no_terminales.add("G1");
+        no_terminales.add("H");
+        no_terminales.add("H1");
+        no_terminales.add("J");
+        no_terminales.add("J1");
+        no_terminales.add("A");
+        no_terminales.add("U");
+        no_terminales.add("L");
+        no_terminales.add("M");
+        no_terminales.add("N");
+        no_terminales.add("F");
+        no_terminales.add("O");
+        no_terminales.add("P");
+        no_terminales.add("Q");
+        no_terminales.add("T");
+
+        terminales.add("FUNCTION");
+        terminales.add("ID");
+        terminales.add("INT");
+        terminales.add("ENTERO");
+        terminales.add("FLOAT");
+        terminales.add("REAL");
+        terminales.add("BOOLEAN");
+        terminales.add("STRING");
+        terminales.add("CADENA");
+        terminales.add("VOID");
+        terminales.add("ECHO");
+        terminales.add("IF");
+        terminales.add("WHILE");
+        terminales.add("LET");
+        terminales.add("PROMPT");
+        terminales.add("RETURN");
+        terminales.add(";");
+        terminales.add(",");
+        terminales.add("(");
+        terminales.add(")");
+        terminales.add("{");
+        terminales.add("}");
+        terminales.add("=");
+        terminales.add("*=");
+        terminales.add("+");
+        terminales.add("-");
+        terminales.add("||");
+        terminales.add("&&");
+        terminales.add("<");
+        terminales.add(">");
+        terminales.add("TRUE");
+        terminales.add("FALSE");
+
+        pila.push("$");
+        pila.push("S");
+
+        for (String[] fila : tabla) {
+            Arrays.fill(fila, "error");
+        }
+
+        tabla[S][FUNCTION] = "2";
+        tabla[S][ID] = "1";
+        tabla[S][ECHO] = "1";
+        tabla[S][IF] = "1";
+        tabla[S][WHILE] = "1";
+        tabla[S][LET] = "1";
+        tabla[S][PROMPT] = "1";
+        tabla[S][RETURN] = "1";
+        tabla[S][DOLAR] = "3";
+
+        tabla[B][ID] = "0";
+
+    }
+
+    public void genParse() {
+        ficheroParse.println(parse);
+    }
+
+    public void analizar(BufferedReader buffer) {
+
+    }
 
 }
