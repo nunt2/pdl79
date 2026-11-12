@@ -452,18 +452,17 @@ public class analizador_sintactico {
         }
     }
 
-    public void analizar() {
+    public boolean analizar() {
         String X = pila.pop();
-        String a = fila.remove();
-        while (!"$".equals(X)) {
-            if (terminales.contains(X)) {
-                X = simboloToken(X);
-                if (X.equals(a)) {
-                    X = pila.pop();
-                    a = fila.remove();
-                } else {
-                    return;
-                }
+    String a = fila.remove();
+    while (!"$".equals(X)) {
+        if (terminales.contains(X)) {
+            if (!X.equals(a)) {
+                System.out.println("Error,se esperaba " + X + " y ha llegado " + a);
+                return false;
+            }
+            X = pila.pop();
+            a = fila.remove();
             } else {
                 int caso = tabla[mapa.get(X)][mapa.get(a)];
                 if (caso != 0) {
@@ -477,15 +476,16 @@ public class analizador_sintactico {
                     X = pila.pop();
                     parse = parse + caso + " ";
                 } else {
-                    return;
+                    System.out.println("Error");
+                return false;
                 }
             }
         }
-        if (a.equals("$")) {
-            //ta bien
-        } else {
-            //error
+        if (!a.equals("$")) {
+            System.out.println("Error,hay tokens extra");
+            return false;
         }
+   return true; 
     }
 
 }
