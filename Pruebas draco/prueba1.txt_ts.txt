@@ -1,0 +1,7 @@
+Tabla #1 :
+
+* LEXEMA : 'a'
+* LEXEMA : 'b'
+* LEXEMA : 'bbb'
+* LEXEMA : 'rrr'
+* LEXEMA : 'ccc'
