@@ -10,12 +10,12 @@ public class analizador_lexico {
     static final int MAX_CADENA = 64;
     private final PrintWriter ficheroTokens;
     private final PrintWriter fichero_ts;
-    public static ArrayList<String> palabras_reservadas = new ArrayList<String>();
-    public static ArrayList<Token> lista_tokens = new ArrayList<Token>();
-    public static ArrayList<String> tabla_simbolos = new ArrayList<String>();
+    public static ArrayList<String> palabras_reservadas = new ArrayList<>();
+    public static ArrayList<Token> lista_tokens = new ArrayList<>();
+    public static ArrayList<String> tabla_simbolos = new ArrayList<>();
     static int linea = 1;
     static int cont_ts;
-    public static ArrayList<String> errores = new ArrayList<String>();
+    public static ArrayList<String> errores = new ArrayList<>();
 
     public analizador_lexico(PrintWriter ficheroTokens, PrintWriter fichero_ts) {
         this.ficheroTokens = ficheroTokens;
