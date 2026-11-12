@@ -466,7 +466,7 @@ public class analizador_sintactico {
                 X = pila.pop();
                 a = fila.remove();
             } else {
-                int caso = tabla[mapa.get(X)][mapa.get(a)];
+                int caso = tabla[mapa.get(X)][mapa.get(nombreToken(a))];
                 if (caso != 0) {
                     String produc = producciones[caso];
                     if (!produc.isEmpty()) {
