@@ -43,5 +43,6 @@ import java.util.Scanner;
 
         } catch (Exception e) {
             System.err.println("Error al abrir el archivo" + e.getMessage());
+            e.getStackTrace();
         }
     }
