@@ -456,7 +456,6 @@ public class analizador_sintactico {
         String X = pila.pop();
         String a = fila.remove();
         while (!"$".equals(X)) {
-            System.out.println(X);
             if (terminales.contains(X)) {
                 X = simboloToken(X);
                 if (!X.equals(a)) {
