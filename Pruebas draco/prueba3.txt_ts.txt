@@ -1,0 +1,13 @@
+Tabla #1 :
+
+* LEXEMA : 'texto'
+* LEXEMA : 'write'
+* LEXEMA : 'm_s_g'
+* LEXEMA : 'pideTexto'
+* LEXEMA : 'aa_aa'
+* LEXEMA : 'iiii'
+* LEXEMA : 's64'
+* LEXEMA : 'bo'
+* LEXEMA : 'rr_rr'
+* LEXEMA : 'ffff'
+* LEXEMA : 'num_real'
