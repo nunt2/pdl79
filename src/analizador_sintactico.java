@@ -87,24 +87,16 @@ public class analizador_sintactico {
 
     public static final int[][] tabla = new int[23][33];
 
-    public analizador_sintactico(PrintWriter ficheroParse, BufferedReader buffer) {
+    public analizador_sintactico(PrintWriter ficheroParse, ArrayList<Token> tokens) {
         this.ficheroParse = ficheroParse;
 
+        this.tokens = tokens;
         pila.push("$");
         pila.push("S");
+        inicializar();
+    }
 
-        try {
-            String token = buffer.readLine();
-            while (token != null) {
-                String[] arr = token.split(" ");
-                fila.addLast(arr[1]);
-                token = buffer.readLine();
-            }
-            fila.addLast("$");
-        } catch (java.io.IOException e) {
-            System.out.println("Error al leer el archivo: " + e.getMessage());
-        }
-
+    private void inicializar() {
         mapa.put("S", 0);
         mapa.put("B", 1);
         mapa.put("C", 2);
@@ -382,7 +374,7 @@ public class analizador_sintactico {
 
     }
 
-    public void genParse() {
+     public void genParse() {
         ficheroParse.println(parse);
     }
 
@@ -456,33 +448,140 @@ public class analizador_sintactico {
         }
     }
 
-    private static String describirError(String X, String a) {
-        if (TRAS_OPERANDO.contains(X) && OPERANDOS.contains(a)) {
-            return "No pueden aparecer dos operandos consecutivos: falta un operador antes de " + a;
+    private void avanzar() {
+        tokAnt = tokA;
+        if (posToken < tokens.size()) {
+            tokA = tokens.get(posToken++);
+        } else {
+            tokA = new Token("$", null);
+            tokA.linea = tokens.isEmpty() ? 1 : tokens.get(tokens.size() - 1).linea;
+        }
+    }
+
+    private String lexema(Token t) {
+        switch (t.codigo) {
+            case "$":
+                return "fin del programa";
+            case "ID":
+                int p = Integer.parseInt(t.atributo) - BASE_TS;
+                if (p >= 0 && p < analizador_lexico.tabla_simbolos.size()) {
+                    return analizador_lexico.tabla_simbolos.get(p);
+                }
+                return "un identificador";
+            case "ENTERO":
+            case "REAL":
+            case "CADENA":
+                return t.atributo;
+            default:
+                String s = nombreToken(t.codigo);
+                return Character.isLetter(s.charAt(0)) ? s.toLowerCase() : s;
+        }
+    }
+
+    private String operando(Token t) {
+        if (t.codigo.equals("PARA") || t.codigo.equals("PARC")) {
+            return "una expresión entre paréntesis";
+        }
+        return lexema(t);
+    }
+
+    private static String desc(String sim) {
+        switch (sim) {
+            case "ID":
+                return "un identificador";
+            case "ENTERO":
+                return "un número entero";
+            case "REAL":
+                return "un número real";
+            case "CADENA":
+                return "una cadena";
+            case "$":
+                return "el final del programa";
+            default:
+                return Character.isLetter(sim.charAt(0)) ? "'" + sim.toLowerCase() + "'" : "'" + sim + "'";
+        }
+    }
+
+    private static String nombreOperador(String codigo) {
+        switch (codigo) {
+            case "SUMA":
+                return "suma";
+            case "RESTA":
+                return "resta";
+            case "AND":
+                return "Y lógico (&&)";
+            case "OR":
+                return "O lógico (||)";
+            case "MENOR":
+                return "menor (<)";
+            case "MAYOR":
+                return "mayor (>)";
+            default:
+                return null;
+        }
+    }
+
+    private String esperados(String X) {
+        ArrayList<String> lista = new ArrayList<>();
+        for (String t : terminales) {
+            if (tabla[mapa.get(X)][mapa.get(t)] != 0) {
+                lista.add(desc(t));
+            }
+        }
+        if (tabla[mapa.get(X)][mapa.get("$")] != 0) {
+            lista.add(desc("$"));
+        }
+        return String.join(", ", lista);
+    }
+
+    private String describirError(String X) {
+        String a = tokA.codigo;
+        boolean empiezaOperando = OPERANDOS.contains(a) || a.equals("PARA");
+        boolean terminaOperando = OPERANDOS.contains(tokAnt.codigo) || tokAnt.codigo.equals("PARC");
+        if (TRAS_OPERANDO.contains(X) && empiezaOperando && terminaOperando) {
+            return "Hay una expresión con dos operandos, pero sin operador. El primer operando es "
+                    + operando(tokAnt) + " y el segundo operando es " + operando(tokA);
         }
         if (EXIGE_OPERANDO.contains(X)) {
-            return "Falta un operando: se esperaba un operando y ha llegado " + a;
+            String op = nombreOperador(tokAnt.codigo);
+            if (op == null) {
+                op = nombreOperador(a);
+            }
+            if (op != null) {
+                return "El operador binario " + op + " requiere dos operandos, pero solo tiene uno";
+            }
+            return "Falta una expresión después de " + lexema(tokAnt) + " (se ha encontrado " + lexema(tokA) + ")";
         }
-        return "Token inesperado " + a;
+        if (TRAS_OPERANDO.contains(X)) {
+            return "Se esperaba un operador o el final de la sentencia (';'), pero se ha encontrado " + lexema(tokA);
+        }
+        return "Se ha encontrado " + lexema(tokA) + " y se esperaba: " + esperados(X);
+    }
+
+    private void error(String mensaje) {
+        mensajeError = "Error sintáctico (línea " + tokA.linea + "): " + mensaje;
+        System.err.println(mensajeError);
     }
 
     public boolean analizar() {
+        avanzar();
         String X = pila.pop();
-            String a = fila.remove();
+        String a = tokA.codigo;
         while (!"$".equals(X)) {
             if (terminales.contains(X)) {
                 String esperado = simboloToken(X);
                 if (!esperado.equals(a)) {
-                    System.out.println("Error sintáctico: se esperaba " + esperado + " y ha llegado " + a);
+                    error("Se esperaba " + desc(X) + " pero se ha encontrado " + lexema(tokA));
                     return false;
                 }
                 X = pila.pop();
-                a = fila.remove();
+                avanzar();
+                a = tokA.codigo;
             } else {
                 Integer col = mapa.get(nombreToken(a));
                 Integer fil = mapa.get(X);
                 if (col == null || fil == null) {
-                    System.out.println("Error sintáctico: símbolo desconocido (" + X + ", " + a + ")");
+                    error("símbolo desconocido (" + X + ", " + a + ")");
                     return false;
                 }
                 int caso = tabla[fil][col];
@@ -497,16 +596,17 @@ public class analizador_sintactico {
                     X = pila.pop();
                     parse = parse + caso + " ";
                 } else {
-                    System.out.println("Error sintáctico: " + describirError(X, a));
+                    error(describirError(X));
                     return false;
                 }
             }
         }
         if (!a.equals("$")) {
-            System.out.println("Error sintáctico: hay tokens extra");
+            error("hay tokens después del final del programa");
             return false;
         }
         return true;
     }
 
 }
+
