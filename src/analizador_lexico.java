@@ -369,6 +369,7 @@ class Token {
 
     String codigo;
     String atributo;
+    int linea = analizador_lexico.linea;
 
     Token(String cod, String atrib) {
         codigo = cod;
