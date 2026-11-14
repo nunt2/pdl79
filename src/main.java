@@ -32,14 +32,11 @@ import java.util.Scanner;
             }
 
             //Parte analizador sintáctico
-            FileReader token = new FileReader(nombre + "_tokens.txt");
-            BufferedReader lect_tok = new BufferedReader(token);
             PrintWriter fichero_parse = new PrintWriter(nombre + "_parse.txt");
-            analizador_sintactico AS = new analizador_sintactico(fichero_parse, lect_tok);
+            analizador_sintactico AS = new analizador_sintactico(fichero_parse, analizador_lexico.lista_tokens);
             AS.analizar();
             AS.genParse();
             fichero_parse.close();
-            lect_tok.close();
 
         } catch (Exception e) {
             System.err.println("Error al abrir el archivo" + e.getMessage());
