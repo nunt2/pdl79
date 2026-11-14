@@ -17,6 +17,10 @@ public class analizador_sintactico {
 
     public static HashMap<String, Integer> mapa = new HashMap<>();
 
+    private static final java.util.Set<String> TRAS_OPERANDO = new java.util.HashSet<>(Arrays.asList("U", "J1", "H1", "G1", "E1"));
+    private static final java.util.Set<String> EXIGE_OPERANDO = new java.util.HashSet<>(Arrays.asList("E", "G", "H", "J", "A"));
+    private static final java.util.Set<String> OPERANDOS = new java.util.HashSet<>(Arrays.asList("ID", "ENTERO", "REAL", "CADENA", "TRUE", "FALSE"));
+
     public static final String[] producciones = {
         "", // 0 caso error
         "B S", // 1
@@ -452,20 +456,36 @@ public class analizador_sintactico {
         }
     }
 
+    private static String describirError(String X, String a) {
+        if (TRAS_OPERANDO.contains(X) && OPERANDOS.contains(a)) {
+            return "No pueden aparecer dos operandos consecutivos: falta un operador antes de " + a;
+        }
+        if (EXIGE_OPERANDO.contains(X)) {
+            return "Falta un operando: se esperaba un operando y ha llegado " + a;
+        }
+        return "Token inesperado " + a;
+    }
+
     public boolean analizar() {
         String X = pila.pop();
-        String a = fila.remove();
+            String a = fila.remove();
         while (!"$".equals(X)) {
             if (terminales.contains(X)) {
-                X = simboloToken(X);
-                if (!X.equals(a)) {
-                    System.out.println("Error,se esperaba " + X + " y ha llegado " + a);
+                String esperado = simboloToken(X);
+                if (!esperado.equals(a)) {
+                    System.out.println("Error sintáctico: se esperaba " + esperado + " y ha llegado " + a);
                     return false;
                 }
                 X = pila.pop();
                 a = fila.remove();
             } else {
-                int caso = tabla[mapa.get(X)][mapa.get(nombreToken(a))];
+                Integer col = mapa.get(nombreToken(a));
+                Integer fil = mapa.get(X);
+                if (col == null || fil == null) {
+                    System.out.println("Error sintáctico: símbolo desconocido (" + X + ", " + a + ")");
+                    return false;
+                }
+                int caso = tabla[fil][col];
                 if (caso != 0) {
                     String produc = producciones[caso];
                     if (!produc.isEmpty()) {
@@ -477,13 +497,13 @@ public class analizador_sintactico {
                     X = pila.pop();
                     parse = parse + caso + " ";
                 } else {
-                    System.out.println("Error, caso no contemplado en gramatica");
+                    System.out.println("Error sintáctico: " + describirError(X, a));
                     return false;
                 }
             }
         }
         if (!a.equals("$")) {
-            System.out.println("Error,hay tokens extra");
+            System.out.println("Error sintáctico: hay tokens extra");
             return false;
         }
         return true;
