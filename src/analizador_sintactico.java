@@ -21,6 +21,13 @@ public class analizador_sintactico {
     private static final java.util.Set<String> EXIGE_OPERANDO = new java.util.HashSet<>(Arrays.asList("E", "G", "H", "J", "A"));
     private static final java.util.Set<String> OPERANDOS = new java.util.HashSet<>(Arrays.asList("ID", "ENTERO", "REAL", "CADENA", "TRUE", "FALSE"));
 
+    private final ArrayList<Token> tokens;     
+    private int posToken = 0;                  
+    private Token tokA = new Token("$", null); 
+    private Token tokAnt = new Token("$", null); 
+    private static final int BASE_TS = 0;      
+    String mensajeError = "";
+
     public static final String[] producciones = {
         "", // 0 caso error
         "B S", // 1
