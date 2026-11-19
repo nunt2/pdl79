@@ -1,0 +1,68 @@
+let s string ;	/** variable global cadena **/
+let uno int    ;
+let UNO int    ;
+let dos float  ;
+let 
+booleano
+boolean 
+;
+
+dos=2.222222;function  Factorial int(n int)	
+{
+	if (n)	return 1;
+	return Factorial (n-2);	
+	jlfc();
+}
+
+echo Factorial (s);
+
+let bo boolean;
+
+if (bo) aaaaaa=0;
+
+if (bo) aaaaa=3;
+
+
+function  gggg void(s64 string)
+{
+aa_aa=1;
+prompt s64;
+}
+let tres float;
+let   For int;
+let functional int;
+let While int;	
+
+function write void (s string , msg string , f_f_ int, _f_f float)	
+{
+	echo (s); echo msg; echo(f_f_); echo (_f_f+dos);
+	return;	
+}
+tres=3.0;function  cadena string ( logico boolean)
+{
+	while ( logico)
+	{
+		write (s, 'hola', 33, dos);
+		if (uno > UNO)	return s;
+	}
+}	
+
+s = 'El factorial !\nIntroduce un valor entero.';	
+
+echo (s);
+prompt num;
+let 
+
+bool
+boolean 
+;
+
+
+function  read void( fff float){prompt pp_f;}
+ 
+ echo 00.00;
+ 
+ uno=1;UNO=uno;
+if (num > 0)		echo ('No existe el factorial de un valor negativo!');
+write (cadena (false), 'recursivo es: ', Factorial (num), dos);
+
