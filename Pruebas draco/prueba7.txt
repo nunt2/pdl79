@@ -1,0 +1,74 @@
+let     uno int;
+let UNO int    ;
+let 
+booleano
+boolean 
+;let  s string;	
+let
+flot
+float
+;
+let
+
+flat float
+;
+echo 000;
+s = 'Introduce un entero:';	
+
+echo s;
+let  bool boolean;
+let flota float ;
+
+ num=33;
+
+prompt num;
+prompt flota;
+function output void ( fff string){echo fff;}
+
+if(bool) echo flota;
+
+
+function  Factorial int(n int)	
+{
+	if (flot < flat)	return n;
+	return n - Factorial (n+1);	
+}
+
+
+prompt factorial;
+echo Factorial (factorial);
+
+let   For		int;
+let   functional int	;
+let   While		int;	
+
+function  print void( s string,  msg string,  print int)	
+{
+	echo (s); echo msg; echo(print);
+	return;	
+}
+let  bo boolean;
+function  cadena string(  logico boolean)
+{
+	while (UNO > uno)
+	{
+		print (s, s, false);
+		if ( logico)	return s;
+	}
+}	
+
+bo = cadena(s);
+
+let  aaaaa int;
+f3();
+while (bo) {aaaaa=0;}
+
+if () aaaaa=3;
+
+while (bo){prompt pp_92;}
+uno=1;
+if (num < uno)		echo 'Sin factorial.';
+For=  Factorial (num);
+UNO=uno;
+
+

@@ -1,0 +1,10 @@
+Tabla #1 :
+
+* LEXEMA : 'a'
+* LEXEMA : 'b'
+* LEXEMA : 'cc'
+* LEXEMA : 'number'
+* LEXEMA : 'real'
+* LEXEMA : 'num1'
+* LEXEMA : 'operacion'
+* LEXEMA : 'num2'
