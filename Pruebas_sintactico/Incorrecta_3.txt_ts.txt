@@ -1,0 +1,3 @@
+Tabla #1 :
+
+* LEXEMA : 'a'

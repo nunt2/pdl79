@@ -11,3 +11,4 @@ while (n < 10 && ok)
 	if (n > 5) ok = false;
 	echo n;
 }
+

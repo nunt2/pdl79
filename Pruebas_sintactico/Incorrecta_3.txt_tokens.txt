@@ -1,0 +1,17 @@
+< LET , - >
+< ID , 0 >
+< INT , - >
+< PCOMA , - >
+< ID , 0 >
+< ASIG , - >
+< ENTERO , 1 >
+< PCOMA , - >
+< WHILE , - >
+< PARA , - >
+< ID , 0 >
+< MENOR , - >
+< ENTERO , 10 >
+< PARC , - >
+< ECHO , - >
+< ID , 0 >
+< PCOMA , - >

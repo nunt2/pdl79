@@ -1,0 +1,9 @@
+< LET , - >
+< ID , 0 >
+< INT , - >
+< PCOMA , - >
+< ID , 0 >
+< ASIG , - >
+< ENTERO , 3 >
+< SUMA , - >
+< PCOMA , - >

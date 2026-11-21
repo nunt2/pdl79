@@ -11,8 +11,3 @@
 < ENTERO , 3 >
 < ID , 1 >
 < PCOMA , - >
-< ID , 0 >
-< ASIG , - >
-< ENTERO , 3 >
-< SUMA , - >
-< PCOMA , - >
