@@ -1,0 +1,6 @@
+Tabla #1 :
+
+* LEXEMA : 'suma'
+* LEXEMA : 'x'
+* LEXEMA : 'y'
+* LEXEMA : 'r'

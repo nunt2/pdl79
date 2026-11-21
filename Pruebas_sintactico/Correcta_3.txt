@@ -1,0 +1,13 @@
+/*Correcta 3: while con &&, <, *=, prompt e if simple*/
+
+let n int;
+let ok boolean;
+ok = true;
+n = 1;
+prompt n;
+while (n < 10 && ok)
+{
+	n *= 2;
+	if (n > 5) ok = false;
+	echo n;
+}

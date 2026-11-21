@@ -1,0 +1,11 @@
+/*Correcta 2: función de suma con dos parámetros*/ 
+
+function suma int (x int, y int)
+{
+	return x + y;
+}
+let r int;
+r = suma(1, 2);
+echo suma(r, 3);
+
+

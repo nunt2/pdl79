@@ -1,0 +1,4 @@
+/*Incorrecta 2: operador al que le falta un operando*/
+
+let a int;
+a = 3 + ;

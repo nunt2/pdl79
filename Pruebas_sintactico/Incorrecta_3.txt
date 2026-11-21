@@ -1,0 +1,5 @@
+/*Incorrecta 3: while sin { } */
+
+let a int;
+a = 1;
+while (a < 10) echo a;

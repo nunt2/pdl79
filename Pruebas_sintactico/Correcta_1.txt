@@ -1,0 +1,13 @@
+/*Correcta 1: declaraciones, asignaciones, resta y echo*/
+
+let a int;
+let b int;
+a = 3;
+b = a - 1;
+echo b;
+
+
+
+
+
+

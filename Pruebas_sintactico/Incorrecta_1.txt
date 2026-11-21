@@ -1,0 +1,5 @@
+/*Incorrecta 1: dos operandos sin operador*/
+
+let a int;
+let b int;
+a = 3 b;

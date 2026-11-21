@@ -1,0 +1,4 @@
+Tabla #1 :
+
+* LEXEMA : 'n'
+* LEXEMA : 'ok'
