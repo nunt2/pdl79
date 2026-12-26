@@ -33,9 +33,9 @@ import java.util.Scanner;
 
             //Parte analizador sintáctico
             PrintWriter fichero_parse = new PrintWriter(nombre + "_parse.txt");
-            analizador_sintactico AS = new analizador_sintactico(fichero_parse, analizador_lexico.lista_tokens);
-            AS.analizar();
-            AS.genParse();
+            analizador_SS ASS = new analizador_SS(fichero_parse, analizador_lexico.lista_tokens);
+            ASS.analizar();
+            ASS.genParse();
             fichero_parse.close();
 
         } catch (Exception e) {
