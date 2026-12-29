@@ -20,12 +20,8 @@ import java.util.Scanner;
             BufferedReader buffer = new BufferedReader(fuente);
             PrintWriter fichero_tokens = new PrintWriter(nombre + "_tokens.txt");
             PrintWriter fichero_ts = new PrintWriter(nombre + "_ts.txt");
-            analizador_lexico AL = new analizador_lexico(fichero_tokens, fichero_ts);
+            analizador_lexico AL = new analizador_lexico(fichero_tokens);
             AL.analizar(buffer);
-            AL.genToken();
-            AL.genTS();
-            fichero_ts.close();
-            fichero_tokens.close();
             buffer.close();
             for (String e : AL.errores) {
                 System.out.println(e);
@@ -33,10 +29,13 @@ import java.util.Scanner;
 
             //Parte analizador sintáctico
             PrintWriter fichero_parse = new PrintWriter(nombre + "_parse.txt");
-            analizador_SS ASS = new analizador_SS(fichero_parse, analizador_lexico.lista_tokens);
+            analizador_SS ASS = new analizador_SS(fichero_parse, fichero_ts, analizador_lexico.lista_tokens);
             ASS.analizar();
             ASS.genParse();
             fichero_parse.close();
+            fichero_ts.close();
+            AL.genToken();
+            fichero_tokens.close();
 
         } catch (Exception e) {
             System.err.println("Error al abrir el archivo" + e.getMessage());
