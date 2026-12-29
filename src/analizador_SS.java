@@ -577,8 +577,8 @@ public class analizador_SS {
         avanzar();
         Simb_c X = pila.pop();
         String a = tokA.codigo;
-        while (!"$".equals(X)) {
-            if (terminales.contains(X)) {
+        while (!"$".equals(X.nombre)) {
+            if (terminales.contains(X.nombre)) {
                 String esperado = simboloToken(X.nombre);
                 if (!esperado.equals(a)) {
                     error("Se esperaba " + desc(X.nombre) + " pero se ha encontrado " + lexema(tokA));
@@ -589,9 +589,9 @@ public class analizador_SS {
                 a = tokA.codigo;
             } else {
                 Integer col = mapa.get(nombreToken(a));
-                Integer fil = mapa.get(X);
+                Integer fil = mapa.get(X.nombre);
                 if (col == null || fil == null) {
-                    error("símbolo desconocido (" + X + ", " + a + ")");
+                    error("símbolo desconocido (" + X.nombre + ", " + a + ")");
                     return false;
                 }
                 int caso = tabla[fil][col];
