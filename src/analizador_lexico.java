@@ -9,7 +9,6 @@ public class analizador_lexico {
     public static final int MAX_ENTERO = 32767;
     static final int MAX_CADENA = 64;
     private final PrintWriter ficheroTokens;
-    private final PrintWriter fichero_ts;
     public static ArrayList<String> palabras_reservadas = new ArrayList<>();
     public static ArrayList<Token> lista_tokens = new ArrayList<>();
     public static ArrayList<String> tabla_simbolos = new ArrayList<>();
@@ -17,9 +16,8 @@ public class analizador_lexico {
     static int cont_ts;
     public static ArrayList<String> errores = new ArrayList<>();
 
-    public analizador_lexico(PrintWriter ficheroTokens, PrintWriter fichero_ts) {
+    public analizador_lexico(PrintWriter ficheroTokens) {
         this.ficheroTokens = ficheroTokens;
-        this.fichero_ts = fichero_ts;
         cont_ts = 0;
         //Añadimos las palabras reservadas a la lista
         palabras_reservadas.add("boolean");
@@ -318,6 +316,7 @@ public class analizador_lexico {
                                         tabla_simbolos.addLast(lexema);
                                         cont_ts++;
                                     }
+                                    lista_tokens.getLast().lexema = lexema;
                                 }
                             } else if (esDigito(caracter)) {
                                 int numero = 0;
@@ -369,6 +368,7 @@ class Token {
 
     String codigo;
     String atributo;
+    String lexema;
     int linea = analizador_lexico.linea;
 
     Token(String cod, String atrib) {
