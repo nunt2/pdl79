@@ -26,7 +26,6 @@ public class analizador_SS {
     private int posToken = 0;
     private Token tokA = new Token("$", null);
     private Token tokAnt = new Token("$", null);
-    private static final int BASE_TS = 0;
     String mensajeError = "";
 
     public static final String[] producciones = {
@@ -473,11 +472,7 @@ public class analizador_SS {
             case "$":
                 return "fin del programa";
             case "ID":
-                int p = Integer.parseInt(t.atributo) - BASE_TS;
-                if (p >= 0 && p < analizador_lexico.tabla_simbolos.size()) {
-                    return analizador_lexico.tabla_simbolos.get(p);
-                }
-                return "un identificador";
+                return t.lexema;
             case "ENTERO":
             case "REAL":
             case "CADENA":
