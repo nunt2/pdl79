@@ -46,17 +46,6 @@ public class analizador_lexico {
         }
     }
 
-    public void genTS() {
-        Iterator<String> it = tabla_simbolos.iterator();
-        String palabra;
-        fichero_ts.println("Tabla #1 :");
-        fichero_ts.println();
-        while (it.hasNext()) {
-            palabra = it.next();
-            fichero_ts.println("* LEXEMA : '" + palabra + "'");
-        }
-    }
-
     private static boolean esLetra(char c) {
         return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
     }
