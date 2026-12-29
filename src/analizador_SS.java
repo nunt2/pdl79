@@ -90,13 +90,15 @@ public class analizador_SS {
     };
 
     private final PrintWriter ficheroParse;
+    private final PrintWriter ficheroTS; 
 
     String parse = "Descendente ";
 
     public static final int[][] tabla = new int[23][33];
 
-    public analizador_SS(PrintWriter ficheroParse, ArrayList<Token> tokens) {
+    public analizador_SS(PrintWriter ficheroParse, PrintWriter ficheroTS, ArrayList<Token> tokens) {
         this.ficheroParse = ficheroParse;
+        this.ficheroTS = ficheroTS;
 
         this.tokens = tokens;
         pila.push(new Simb_c("$"));
