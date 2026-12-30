@@ -613,6 +613,13 @@ public class analizador_SS {
         return true;
     }
 
+    private void ejecutar(String accion){
+        if (accion.contains(".")) return;
+        int regla = Integer.parseInt(accion.replace("{", "").replace("}", ""));
+
+        switch(regla){}
+    }
+
     public class Simb_c {
 
         final String nombre;
