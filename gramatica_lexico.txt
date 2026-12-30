@@ -2,12 +2,12 @@ Axioma = S
 NoTerminales = { S A B C D E F G H J L M N O P Q R T U E1 G1 H1 J1 }
 Terminales = { FUNCTION ID INT ENTERO FLOAT REAL BOOLEAN STRING CADENA VOID ECHO IF WHILE LET PROMPT RETURN ; , ( ) { } = *= + - || && < > TRUE FALSE Lambda }
 Producciones = {
-    S -> B S                    //// 1
-    S -> F S                    //// 2
-    S -> Lambda                 //// 3
+    S -> B S {}                    //// 1
+    S -> F S {}                   //// 2
+    S -> Lambda {}                //// 3
 
-    B -> IF ( E ) C             //// 4
-    B -> WHILE ( E ) { D }      //// 5
+    B -> IF ( E ) C {             //// 4
+    B -> WHILE ( E ) { D } {}     //// 5
     B -> LET ID T ;             //// 6
     B -> C                      //// 7
 
@@ -76,8 +76,8 @@ Producciones = {
     Q -> , ID T Q               //// 51
     Q -> Lambda                 //// 52
 
-    T -> INT                    //// 53
-    T -> FLOAT                  //// 54
-    T -> BOOLEAN                //// 55
-    T -> STRING                 //// 56
+    T -> INT {T.tipo = INT}                   //// 53
+    T -> FLOAT {T.tipo = FLOAT}                 //// 54
+    T -> BOOLEAN {T.tipo = BOOLEAN}               //// 55
+    T -> STRING {T.tipo = STRING}                //// 56
 }
