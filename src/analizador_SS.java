@@ -89,7 +89,7 @@ public class analizador_SS {
     };
 
     private final PrintWriter ficheroParse;
-    private final PrintWriter ficheroTS; 
+    private final PrintWriter ficheroTS;
 
     String parse = "Descendente ";
 
@@ -582,6 +582,10 @@ public class analizador_SS {
                 X = pila.pop();
                 avanzar();
                 a = tokA.codigo;
+            } else if (ejecutar(X.nombre) >= 0) {
+                /*Switch */
+                X = pila.pop();
+                avanzar();
             } else {
                 Integer col = mapa.get(nombreToken(a));
                 Integer fil = mapa.get(X.nombre);
@@ -613,11 +617,12 @@ public class analizador_SS {
         return true;
     }
 
-    private void ejecutar(String accion){
-        if (accion.contains(".")) return;
+    private int ejecutar(String accion) {
+        if (accion.contains(".")) {
+            return -1;
+        }
         int regla = Integer.parseInt(accion.replace("{", "").replace("}", ""));
-
-        switch(regla){}
+        return regla;
     }
 
     public class Simb_c {
