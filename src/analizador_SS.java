@@ -568,6 +568,10 @@ public class analizador_SS {
         System.out.println(mensajeError);
     }
 
+    private boolean esAccion(String simbolo) {
+        return simbolo != null && simbolo.startsWith("{") && simbolo.endsWith("}");
+    }
+    
     public boolean analizar() {
         avanzar();
         Simb_c X = pila.pop();
@@ -582,7 +586,7 @@ public class analizador_SS {
                 X = pila.pop();
                 avanzar();
                 a = tokA.codigo;
-            } else if (ejecutar(X.nombre) >= 0) {
+            } else if (esAccion(X.nombre)) {
                 /*Switch */
                 X = pila.pop();
                 avanzar();
