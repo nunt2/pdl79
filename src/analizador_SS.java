@@ -32,7 +32,7 @@ public class analizador_SS {
         "", // 0 caso error
         "B S {1}", // 1
         "F S {2}", // 2
-        "{3}", // 3
+        "", // 3
         "IF ( E ) {4.1} C {4}", // 4
         "WHILE ( E ) {5.1} { D } {5}", // 5
         "LET ID T ; {6}", // 6
@@ -45,21 +45,21 @@ public class analizador_SS {
         "( L ) {13}", // 13
         "*= E {14}", // 14
         "B D {15}", // 15
-        "{16}", // 16
+        "", // 16
         "G E1 {17}", // 17
         "|| G E1 {18}", // 18
-        "{19}", // 19
+        "", // 19
         "H G1 {20}", // 20
         "&& H G1 {21}", // 21
-        "{22}", // 22
+        "", // 22
         "J H1 {23}", // 23
         "< J H1 {24}", // 24
         "> J H1 {25}", // 25
-        "{26}", // 26
+        "", // 26
         "A J1 {27}", // 27
         "+ A J1 {28}", // 28
         "- A J1 {29}", // 29
-        "{30}", // 30
+        "", // 30
         "ID {31.1} U {31}", // 31
         "( E ) {32}", // 32
         "CADENA {33}", // 33
@@ -68,20 +68,20 @@ public class analizador_SS {
         "TRUE {36}", // 36
         "FALSE {37}", // 37
         "( L ) {38}", // 38
-        "{39}", // 39
+        "", // 39
         "E M {40}", // 40
-        "{41}", // 41
+        "", // 41
         ", E M {42}", // 42
-        "{43}", // 43
+        "", // 43
         "E {44}", // 44
-        "{45}", // 45
+        "", // 45
         "FUNCTION ID {46.1} O {46.2} ( P ) {46.3} { D } {46}", // 46
         "T {47}", // 47
         "VOID {48}", // 48
         "ID T {49.1} Q {49}", // 49
         "VOID {50}", // 50
         ", ID T {51.1} Q {51}", // 51
-        "{52}", // 52
+        "", // 52
         "INT {53}", // 53
         "FLOAT {54}", // 54
         "BOOLEAN {55}", // 55
@@ -571,7 +571,7 @@ public class analizador_SS {
     private boolean esAccion(String simbolo) {
         return simbolo != null && simbolo.startsWith("{") && simbolo.endsWith("}");
     }
-    
+
     public boolean analizar() {
         avanzar();
         Simb_c X = pila.pop();
@@ -630,6 +630,7 @@ public class analizador_SS {
     }
 
     public class Simb_c {
+
         final String nombre;
         String tipo;
         int Despl;
