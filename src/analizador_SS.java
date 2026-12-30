@@ -626,7 +626,6 @@ public class analizador_SS {
     }
 
     public class Simb_c {
-
         final String nombre;
         String tipo;
         int Despl;
