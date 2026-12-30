@@ -27,6 +27,7 @@ public class analizador_SS {
     private Token tokA = new Token("$", null);
     private Token tokAnt = new Token("$", null);
     String mensajeError = "";
+    private String tipoActual = null;
 
     public static final String[] producciones = {
         "", // 0 caso error
@@ -731,13 +732,13 @@ public class analizador_SS {
                 break; 
             case 52:
                 break;
-            case 53:
+            case 53: tipoActual = "int";
                 break; 
-            case 54:
+            case 54: tipoActual = "float";
                 break; 
-            case 55:
+            case 55: tipoActual = "boolean";
                 break; 
-            case 56:
+            case 56: tipoActual = "string";
                 break;
             default:
             error("Acción semántica no reconocida: " + accion);
